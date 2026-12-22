@@ -1,0 +1,195 @@
+---
+import { url } from '../lib/url';
+---
+
+<header class="site-header" id="site-header">
+  <div class="container header__inner">
+    <a class="brand" href={url('/')} aria-label="Anoryn Labs 首页">
+      <span class="brand__mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32">
+          <rect width="32" height="32" rx="9" fill="#c9f75a"></rect>
+          <path d="M9.2 23.4 15 8.6h2.6l5.8 14.8h-3.1l-1.1-3h-5.9l-1.1 3H9.2Zm4.9-5.5h4.3L16.3 12l-2.2 5.9Z" fill="#0b0f05"></path>
+        </svg>
+      </span>
+      <span class="brand__text">
+        <strong>ANORYN</strong>
+        <span class="mono">/ LABS</span>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      <a href={`${url('/')}#projects`}>项目</a>
+      <a href={`${url('/')}#stack`}>技术栈</a>
+      <a href={`${url('/')}#about`}>关于</a>
+    </nav>
+
+    <a
+      class="gh"
+      href="https://github.com/Anoryn/labs"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="在 GitHub 查看 Anoryn/labs"
+    >
+      <svg viewBox="0 0 16 16" width="18" height="18" fill="currentColor" aria-hidden="true">
+        <path
+          d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+        ></path>
+      </svg>
+      <span>GitHub</span>
+    </a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      backdrop-filter 0.3s ease;
+  }
+
+  .site-header.is-scrolled {
+    background: rgba(8, 9, 12, 0.72);
+    border-bottom-color: var(--line);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+
+  .header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 74px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    flex: none;
+  }
+
+  .brand__mark {
+    display: block;
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    transition: transform 0.4s var(--ease);
+  }
+
+  .brand:hover .brand__mark {
+    transform: rotate(-8deg) scale(1.05);
+  }
+
+  .brand__text {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 15px;
+    letter-spacing: 0.06em;
+  }
+
+  .brand__text strong {
+    font-weight: 800;
+  }
+
+  .brand__text .mono {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.025);
+  }
+
+  .nav a {
+    padding: 7px 16px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-2);
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .nav a:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .gh {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: none;
+    height: 38px;
+    padding: 0 16px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    font-size: 13.5px;
+    font-weight: 600;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      transform 0.3s var(--ease);
+  }
+
+  .gh:hover {
+    background: rgba(255, 255, 255, 0.07);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 640px) {
+    .header__inner {
+      height: 64px;
+      gap: 8px;
+    }
+
+    .brand__text .mono {
+      display: none;
+    }
+
+    .nav {
+      gap: 0;
+    }
+
+    .nav a {
+      padding: 6px 10px;
+      font-size: 12.5px;
+    }
+
+    .gh {
+      width: 38px;
+      padding: 0;
+      justify-content: center;
+    }
+
+    .gh span {
+      display: none;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .brand__text strong {
+      font-size: 13px;
+    }
+
+    .nav a {
+      padding: 6px 8px;
+    }
+  }
+</style>

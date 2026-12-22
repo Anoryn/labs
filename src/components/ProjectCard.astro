@@ -1,0 +1,262 @@
+---
+import type { Project } from '../data/projects';
+import { getCategory } from '../data/projects';
+import { url } from '../lib/url';
+import ProjectCover from './ProjectCover.astro';
+
+interface Props {
+  project: Project;
+  index: number;
+  delay?: number;
+}
+
+const { project, index, delay = 0 } = Astro.props;
+const category = getCategory(project.category);
+const searchText = [
+  project.name,
+  project.en,
+  project.tagline,
+  project.summary,
+  category.label,
+  ...project.stack,
+].join(' ');
+const shownStack = project.stack.slice(0, 3);
+const restCount = project.stack.length - shownStack.length;
+const num = String(index + 1).padStart(2, '0');
+---
+
+<article
+  class="pcard"
+  data-category={project.category}
+  data-search={searchText}
+  data-reveal
+  style={`--accent:${project.accent};--accent2:${project.accent2};--reveal-delay:${delay}ms`}
+>
+  <a class="pcard__link" href={url(`projects/${project.slug}/`)}>
+    <div class="pcard__media">
+      <ProjectCover project={project} />
+      {project.featured && <span class="pcard__star mono">★ FEATURED</span>}
+    </div>
+
+    <div class="pcard__body">
+      <div class="pcard__meta">
+        <span class="pcard__cat"><i aria-hidden="true"></i>{category.label}</span>
+        <span class="pcard__num mono">{num}</span>
+      </div>
+
+      <div class="pcard__titles">
+        <h3>{project.name}</h3>
+        <p class="pcard__en mono">{project.en}</p>
+      </div>
+
+      <p class="pcard__tagline">{project.tagline}</p>
+      <p class="pcard__summary">{project.summary}</p>
+
+      <ul class="pcard__stack" aria-label="技术栈">
+        {shownStack.map((t) => <li class="chip">{t}</li>)}
+        {restCount > 0 && <li class="chip chip--more">+{restCount}</li>}
+      </ul>
+
+      <div class="pcard__foot">
+        <span class="mono">{project.year} · {project.status}</span>
+        <span class="pcard__more">
+          查看详情
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 8h10M9 4l4 4-4 4"></path>
+          </svg>
+        </span>
+      </div>
+    </div>
+  </a>
+</article>
+
+<style>
+  .pcard {
+    position: relative;
+    height: 100%;
+  }
+
+  .pcard__link {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 14px;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+    transition:
+      transform 0.5s var(--ease),
+      border-color 0.35s ease,
+      box-shadow 0.5s var(--ease),
+      background-color 0.35s ease;
+  }
+
+  .pcard__link::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(60% 40% at 50% 0%, color-mix(in srgb, var(--accent) 16%, transparent), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  .pcard:hover .pcard__link,
+  .pcard__link:focus-visible {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+    box-shadow: 0 26px 60px -30px color-mix(in srgb, var(--accent) 55%, transparent);
+  }
+
+  .pcard:hover .pcard__link::before {
+    opacity: 1;
+  }
+
+  .pcard__media {
+    position: relative;
+  }
+
+  .pcard:hover :global(.cover svg) {
+    transform: scale(1.06);
+  }
+
+  .pcard__star {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(8, 9, 12, 0.72);
+    border: 1px solid rgba(201, 247, 90, 0.4);
+    color: var(--brand);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    backdrop-filter: blur(8px);
+  }
+
+  .pcard__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px 10px 10px;
+  }
+
+  .pcard__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .pcard__cat {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--accent) 80%, white);
+  }
+
+  .pcard__cat i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent);
+  }
+
+  .pcard__num {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: rgba(255, 255, 255, 0.28);
+  }
+
+  .pcard__titles h3 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+
+  .pcard__en {
+    margin-top: 4px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .pcard__tagline {
+    margin-top: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: color-mix(in srgb, var(--accent) 55%, white);
+  }
+
+  .pcard__summary {
+    margin-top: 8px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text-2);
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .pcard__stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 18px;
+  }
+
+  .chip--more {
+    color: var(--muted);
+    border-style: dashed;
+  }
+
+  .pcard__foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+    padding-top: 18px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .pcard__foot > .mono {
+    letter-spacing: 0.02em;
+  }
+
+  .pcard__more {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    transition: color 0.25s ease;
+  }
+
+  .pcard__more svg {
+    transition: transform 0.35s var(--ease);
+  }
+
+  .pcard:hover .pcard__more {
+    color: var(--accent);
+  }
+
+  .pcard:hover .pcard__more svg {
+    transform: translateX(4px);
+  }
+</style>

@@ -1,0 +1,131 @@
+---
+import { url } from '../lib/url';
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__intro">
+        <a class="footer__brand" href={url('/')}>
+          <span class="footer__dot" aria-hidden="true"></span>
+          <span>ANORYN LABS</span>
+        </a>
+        <p>个人项目档案 · 把想法做成能跑的东西。</p>
+      </div>
+      <div class="footer__links">
+        <a href={`${url('/')}#projects`}>全部项目</a>
+        <a href={`${url('/')}#stack`}>技术栈</a>
+        <a href="https://github.com/Anoryn/labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href="#top" id="to-top">回到顶部 ↑</a>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© {year} Anoryn · 所有项目均在本机开发与整理</span>
+      <span class="mono">BUILT WITH ASTRO · HOSTED ON GITHUB PAGES</span>
+    </div>
+  </div>
+
+  <div class="footer__word" aria-hidden="true">ANORYN LABS</div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    margin-top: clamp(72px, 10vw, 140px);
+    border-top: 1px solid var(--line);
+    background:
+      radial-gradient(60% 80% at 50% 120%, rgba(201, 247, 90, 0.1), transparent 70%),
+      var(--bg-soft);
+    overflow: hidden;
+  }
+
+  .footer__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+    flex-wrap: wrap;
+    padding-top: 48px;
+  }
+
+  .footer__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    font-size: 15px;
+  }
+
+  .footer__dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--brand);
+    box-shadow: 0 0 14px rgba(201, 247, 90, 0.8);
+  }
+
+  .footer__intro p {
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    font-size: 14px;
+    color: var(--text-2);
+  }
+
+  .footer__links a {
+    transition: color 0.2s ease;
+  }
+
+  .footer__links a:hover {
+    color: var(--brand);
+  }
+
+  .footer__word {
+    margin-top: 20px;
+    padding-bottom: 6px;
+    font-size: clamp(46px, 13.2vw, 200px);
+    font-weight: 900;
+    line-height: 0.86;
+    letter-spacing: -0.045em;
+    text-align: center;
+    white-space: nowrap;
+    user-select: none;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.015));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+
+  .footer__bottom .mono {
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+  }
+
+  @media (max-width: 640px) {
+    .footer__word {
+      margin-top: 28px;
+    }
+  }
+</style>

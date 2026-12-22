@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../lib/url';
+---
+
+<BaseLayout title="404 — Anoryn Labs" description="页面不存在">
+  <section class="nf">
+    <div class="container nf__inner">
+      <p class="eyebrow mono">ERROR · 404</p>
+      <h1>这个页面<br />还在实验室里。</h1>
+      <p class="nf__lead">你访问的地址不存在，或者对应的项目还没有被收录。回到项目档案继续逛逛吧。</p>
+      <div class="nf__cta">
+        <a class="btn btn--primary" href={url('/')}>返回首页</a>
+        <a class="btn btn--ghost" href={`${url('/')}#projects`}>浏览全部项目</a>
+      </div>
+      <p class="nf__code mono" aria-hidden="true">404</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf {
+    position: relative;
+    padding: clamp(64px, 10vw, 140px) 0 40px;
+    overflow: hidden;
+  }
+
+  .nf__inner {
+    position: relative;
+  }
+
+  .nf h1 {
+    margin-top: 20px;
+    font-size: clamp(42px, 6.4vw, 86px);
+    font-weight: 900;
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+  }
+
+  .nf__lead {
+    max-width: 480px;
+    margin-top: 22px;
+    color: var(--text-2);
+    font-size: 16px;
+    line-height: 1.85;
+  }
+
+  .nf__cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .nf__code {
+    margin-top: 48px;
+    font-size: clamp(90px, 22vw, 260px);
+    font-weight: 800;
+    line-height: 0.8;
+    letter-spacing: -0.06em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.14);
+    user-select: none;
+  }
+</style>
