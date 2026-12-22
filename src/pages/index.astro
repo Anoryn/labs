@@ -33,9 +33,7 @@ const consoleRest = ordered.length - consoleRows.length;
           把想法做成<br /><span class="hl">能跑的东西</span>。
         </h1>
         <p class="hero__lead" data-reveal style="--reveal-delay:150ms">
-          这里是 <strong>Anoryn</strong> 的个人实验室。收录了我在这台电脑上亲手做出来的
-          {projects.length} 个项目——从主机安全桌面端、Godot 游戏，到学习平台、小程序与本地 AI
-          工具。每一个都真实存在，正在运行或持续迭代。
+          这里是 <strong>Anoryn</strong> 的个人实验室。收录了我亲手做出来的 {projects.length} 个项目——从主机安全桌面端、Godot 游戏，到学习平台、小程序与本地 AI 工具。每一个都真实存在，正在运行或持续迭代。
         </p>
         <div class="hero__cta" data-reveal style="--reveal-delay:230ms">
           <a class="btn btn--primary" href="#projects">
@@ -76,7 +74,7 @@ const consoleRest = ordered.length - consoleRows.length;
         <div class="console">
           <div class="console__bar">
             <span class="console__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="console__title mono">anoryn@labs: ~/projects</span>
+            <span class="console__title mono">anoryn@labs: projects</span>
             <span class="console__status mono"><i aria-hidden="true"></i>ONLINE</span>
           </div>
           <div class="console__body">
@@ -203,15 +201,13 @@ const consoleRest = ordered.length - consoleRows.length;
     <div class="container about">
       <div class="about__copy" data-reveal>
         <p class="eyebrow">03 — ABOUT THE LAB</p>
-        <h2>这台电脑上的<br />每个深夜与周末。</h2>
+        <h2>把每个想法，<br />做成作品。</h2>
         <p>
-          Anoryn Labs 是我的个人项目档案。这里没有占位用的演示项目——收录的 {projects.length}
-          个项目全部来自本机 D 盘与 E 盘的开发目录，名称、定位、技术栈与亮点均整理自各自的
-          README、架构文档与源码。
+          Anoryn Labs 是我的个人项目档案。这里收录的 {projects.length} 个项目，都是我亲手设计和实现的——涵盖桌面应用、游戏、学习平台、小程序、AI 工具与实用工具集。
         </p>
         <p>
-          它们大多围绕同一个主题：用软件解决自己在学习、效率和折腾工具时遇到的真问题；也有纯粹为了好玩而做的游戏与实验。站点本身是一个
-          Astro 静态站点，零客户端框架、零追踪，部署在 GitHub Pages 上。
+          它们大多围绕同一个主题：用软件解决自己在学习、效率和折腾工具时遇到的真问题；也有纯粹为了好玩而做的游戏与实验。每个项目的名称、定位、技术栈与亮点，都整理自各自的
+          README、架构文档与源码。站点本身是一个 Astro 静态站点，零客户端框架、零追踪，部署在 GitHub Pages 上。
         </p>
       </div>
 
@@ -233,8 +229,8 @@ const consoleRest = ordered.length - consoleRows.length;
           }
         </ul>
         <div class="panel__foot">
-          <span class="mono">DATA SOURCE</span>
-          <p>本机 D:\ 与 E:\ 目录扫描 · 项目 README 与源码阅读整理</p>
+          <span class="mono">SOURCE</span>
+          <p>项目 README · 架构文档 · 源码整理</p>
         </div>
       </div>
     </div>
@@ -336,10 +332,10 @@ const consoleRest = ordered.length - consoleRows.length;
     height: 130%;
     pointer-events: none;
     background:
-      radial-gradient(38% 46% at 16% 28%, rgba(201, 247, 90, 0.16), transparent 70%),
-      radial-gradient(36% 46% at 84% 20%, rgba(124, 140, 255, 0.22), transparent 70%),
-      radial-gradient(30% 40% at 62% 84%, rgba(34, 211, 238, 0.1), transparent 70%);
-    filter: blur(8px);
+      radial-gradient(38% 46% at 16% 26%, rgba(201, 247, 90, 0.4), transparent 70%),
+      radial-gradient(36% 46% at 84% 20%, rgba(129, 140, 248, 0.22), transparent 70%),
+      radial-gradient(30% 40% at 62% 84%, rgba(56, 189, 248, 0.16), transparent 70%);
+    filter: blur(14px);
   }
 
   .hero__bg::after {
@@ -347,8 +343,8 @@ const consoleRest = ordered.length - consoleRows.length;
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      linear-gradient(rgba(20, 24, 33, 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(20, 24, 33, 0.06) 1px, transparent 1px);
     background-size: 72px 72px;
     -webkit-mask-image: radial-gradient(65% 55% at 50% 38%, #000 15%, transparent 78%);
     mask-image: radial-gradient(65% 55% at 50% 38%, #000 15%, transparent 78%);
@@ -368,10 +364,11 @@ const consoleRest = ordered.length - consoleRows.length;
     font-weight: 900;
     line-height: 1.03;
     letter-spacing: -0.035em;
+    color: var(--text);
   }
 
   .hl {
-    background: linear-gradient(100deg, #d9ff78 0%, #a6f36b 45%, #79e6ff 100%);
+    background: linear-gradient(100deg, #1d4ed8 0%, #0f766e 55%, #6d28d9 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -404,7 +401,7 @@ const consoleRest = ordered.length - consoleRows.length;
     gap: 16px;
     margin: 46px 0 0;
     padding-top: 24px;
-    border-top: 1px solid var(--line);
+    border-top: 1px solid var(--line-strong);
   }
 
   .hero__stats dt {
@@ -419,6 +416,7 @@ const consoleRest = ordered.length - consoleRows.length;
     font-weight: 800;
     line-height: 1.1;
     letter-spacing: -0.02em;
+    color: var(--text);
   }
 
   .hero__stats dd span {
@@ -436,22 +434,13 @@ const consoleRest = ordered.length - consoleRows.length;
 
   .console {
     position: relative;
+    border-radius: 22px;
     transform: rotate(1.4deg);
     transition: transform 0.7s var(--ease);
   }
 
   .hero__visual:hover .console {
     transform: rotate(0deg) translateY(-4px);
-  }
-
-  .console__win,
-  .console__bar,
-  .console__body {
-    /* noop: keeps structure readable */
-  }
-
-  .console {
-    border-radius: 22px;
   }
 
   .console__bar {
@@ -462,7 +451,7 @@ const consoleRest = ordered.length - consoleRows.length;
     border: 1px solid var(--line-strong);
     border-bottom: 1px solid var(--line);
     border-radius: 22px 22px 0 0;
-    background: rgba(20, 24, 33, 0.9);
+    background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(12px);
   }
 
@@ -475,7 +464,7 @@ const consoleRest = ordered.length - consoleRows.length;
     width: 9px;
     height: 9px;
     border-radius: 50%;
-    background: #363d4f;
+    background: #d5d9e0;
   }
 
   .console__dots i:first-child {
@@ -506,15 +495,15 @@ const consoleRest = ordered.length - consoleRows.length;
     gap: 6px;
     font-size: 10px;
     letter-spacing: 0.1em;
-    color: var(--brand);
+    color: #15803d;
   }
 
   .console__status i {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--brand);
-    box-shadow: 0 0 8px var(--brand);
+    background: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
   }
 
   .console__body {
@@ -522,11 +511,10 @@ const consoleRest = ordered.length - consoleRows.length;
     border: 1px solid var(--line-strong);
     border-top: none;
     border-radius: 0 0 22px 22px;
-    background: linear-gradient(180deg, rgba(15, 18, 26, 0.94), rgba(9, 11, 16, 0.97));
+    background: #ffffff;
     box-shadow:
-      0 50px 100px -45px rgba(0, 0, 0, 0.95),
-      0 0 90px -40px rgba(124, 140, 255, 0.45);
-    backdrop-filter: blur(12px);
+      0 45px 90px -45px rgba(20, 23, 31, 0.38),
+      0 0 90px -50px rgba(99, 102, 241, 0.45);
     font-family: var(--font-mono);
     font-size: 12.5px;
   }
@@ -541,11 +529,12 @@ const consoleRest = ordered.length - consoleRows.length;
   .console__prompt {
     color: var(--brand);
     margin-right: 6px;
+    font-weight: 600;
   }
 
   .console__list {
     margin-top: 14px;
-    border-top: 1px dashed rgba(255, 255, 255, 0.09);
+    border-top: 1px dashed rgba(20, 24, 33, 0.12);
     padding-top: 10px;
   }
 
@@ -559,11 +548,11 @@ const consoleRest = ordered.length - consoleRows.length;
   }
 
   .console__list li:hover {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(20, 24, 33, 0.04);
   }
 
   .console__idx {
-    color: rgba(255, 255, 255, 0.3);
+    color: rgba(20, 24, 33, 0.3);
     font-size: 11px;
   }
 
@@ -595,7 +584,7 @@ const consoleRest = ordered.length - consoleRows.length;
     gap: 8px 18px;
     margin-top: 14px;
     padding-top: 14px;
-    border-top: 1px dashed rgba(255, 255, 255, 0.09);
+    border-top: 1px dashed rgba(20, 24, 33, 0.12);
     font-size: 11px;
     color: var(--muted);
   }
@@ -611,7 +600,7 @@ const consoleRest = ordered.length - consoleRows.length;
     width: 8px;
     height: 14px;
     margin-left: auto;
-    background: var(--brand);
+    background: var(--ink);
     animation: blink 1.1s steps(2, start) infinite;
   }
 
@@ -627,12 +616,11 @@ const consoleRest = ordered.length - consoleRows.length;
     padding: 9px 14px;
     border-radius: 999px;
     border: 1px solid var(--line-strong);
-    background: rgba(14, 17, 24, 0.85);
+    background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(10px);
     font-size: 11px;
     font-weight: 600;
-    color: var(--text);
-    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.9);
+    box-shadow: 0 18px 36px -20px rgba(20, 24, 33, 0.4);
     animation: floaty 6s ease-in-out infinite alternate;
   }
 
@@ -640,8 +628,8 @@ const consoleRest = ordered.length - consoleRows.length;
     top: -22px;
     right: 8%;
     rotate: -5deg;
-    color: var(--brand);
-    border-color: rgba(201, 247, 90, 0.35);
+    color: #3f6212;
+    border-color: rgba(132, 204, 22, 0.55);
   }
 
   .float-chip--b {
@@ -649,8 +637,8 @@ const consoleRest = ordered.length - consoleRows.length;
     left: 7%;
     rotate: 4deg;
     animation-delay: -2s;
-    color: #ffd479;
-    border-color: rgba(251, 191, 36, 0.35);
+    color: #b45309;
+    border-color: rgba(245, 158, 11, 0.5);
   }
 
   .float-chip--c {
@@ -658,8 +646,8 @@ const consoleRest = ordered.length - consoleRows.length;
     right: 10%;
     rotate: -2deg;
     animation-delay: -4s;
-    color: #9be7ff;
-    border-color: rgba(56, 189, 248, 0.35);
+    color: #0369a1;
+    border-color: rgba(56, 189, 248, 0.5);
   }
 
   @keyframes floaty {
@@ -692,6 +680,7 @@ const consoleRest = ordered.length - consoleRows.length;
     font-weight: 900;
     line-height: 1.1;
     letter-spacing: -0.03em;
+    color: var(--text);
   }
 
   .section__count {
@@ -732,7 +721,7 @@ const consoleRest = ordered.length - consoleRows.length;
     padding: 0 15px;
     border-radius: 999px;
     border: 1px solid var(--line);
-    background: rgba(255, 255, 255, 0.02);
+    background: rgba(255, 255, 255, 0.75);
     color: var(--text-2);
     font-size: 13.5px;
     font-weight: 500;
@@ -752,18 +741,19 @@ const consoleRest = ordered.length - consoleRows.length;
   .filter:hover {
     color: var(--text);
     border-color: var(--line-strong);
-    background: rgba(255, 255, 255, 0.05);
+    background: #ffffff;
   }
 
   .filter.is-active {
-    background: var(--brand);
-    border-color: var(--brand);
-    color: var(--brand-ink);
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #ffffff;
     font-weight: 650;
+    box-shadow: 0 10px 20px -14px rgba(20, 23, 31, 0.7);
   }
 
   .filter.is-active span {
-    opacity: 0.72;
+    opacity: 0.7;
   }
 
   .search {
@@ -775,14 +765,15 @@ const consoleRest = ordered.length - consoleRows.length;
     padding: 0 12px 0 14px;
     border-radius: 999px;
     border: 1px solid var(--line);
-    background: rgba(255, 255, 255, 0.03);
+    background: rgba(255, 255, 255, 0.85);
     color: var(--muted);
-    transition: border-color 0.2s ease, background-color 0.2s ease;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
   }
 
   .search:focus-within {
-    border-color: rgba(201, 247, 90, 0.55);
-    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(20, 24, 33, 0.35);
+    background: #ffffff;
+    box-shadow: 0 0 0 4px rgba(20, 24, 33, 0.05);
   }
 
   .search input {
@@ -809,6 +800,7 @@ const consoleRest = ordered.length - consoleRows.length;
     padding: 2px 7px;
     border-radius: 6px;
     border: 1px solid var(--line-strong);
+    background: var(--panel-2);
     font-size: 10px;
     color: var(--muted);
     line-height: 1.4;
@@ -832,7 +824,7 @@ const consoleRest = ordered.length - consoleRows.length;
     border: 1px dashed var(--line-strong);
     border-radius: var(--radius-xl);
     text-align: center;
-    background: rgba(255, 255, 255, 0.02);
+    background: rgba(255, 255, 255, 0.7);
   }
 
   .empty__code {
@@ -887,13 +879,14 @@ const consoleRest = ordered.length - consoleRows.length;
     padding: 0 20px;
     border-radius: 14px;
     border: 1px solid var(--line);
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+    background: #ffffff;
+    box-shadow: 0 10px 24px -22px rgba(20, 24, 33, 0.4);
     white-space: nowrap;
     transition: border-color 0.25s ease, transform 0.35s var(--ease);
   }
 
   .tech:hover {
-    border-color: rgba(201, 247, 90, 0.4);
+    border-color: rgba(20, 24, 33, 0.28);
     transform: translateY(-2px);
   }
 
@@ -923,6 +916,7 @@ const consoleRest = ordered.length - consoleRows.length;
     font-weight: 900;
     line-height: 1.14;
     letter-spacing: -0.03em;
+    color: var(--text);
   }
 
   .about__copy p:not(.eyebrow) {
@@ -937,8 +931,11 @@ const consoleRest = ordered.length - consoleRows.length;
     border-radius: var(--radius-xl);
     border: 1px solid var(--line);
     background:
-      radial-gradient(80% 60% at 100% 0%, rgba(201, 247, 90, 0.08), transparent 65%),
-      linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+      radial-gradient(80% 60% at 100% 0%, rgba(201, 247, 90, 0.3), transparent 65%),
+      #ffffff;
+    box-shadow:
+      0 1px 2px rgba(20, 23, 31, 0.04),
+      0 24px 50px -38px rgba(20, 23, 31, 0.35);
   }
 
   .panel__title {
@@ -960,6 +957,7 @@ const consoleRest = ordered.length - consoleRows.length;
     margin-bottom: 9px;
     font-size: 14px;
     font-weight: 600;
+    color: var(--text);
   }
 
   .bar__top em {
@@ -980,7 +978,7 @@ const consoleRest = ordered.length - consoleRows.length;
   .bar__track {
     height: 7px;
     border-radius: 999px;
-    background: rgba(255, 255, 255, 0.07);
+    background: rgba(20, 24, 33, 0.08);
     overflow: hidden;
   }
 
@@ -988,7 +986,7 @@ const consoleRest = ordered.length - consoleRows.length;
     width: var(--w);
     height: 100%;
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--brand), #6ee7f9);
+    background: linear-gradient(90deg, #65a30d, #0d9488);
     transform: scaleX(0);
     transform-origin: left center;
     transition: transform 1.1s var(--ease) 0.2s;

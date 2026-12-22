@@ -1,20 +1,21 @@
 /* ==========================================================================
-   Anoryn Labs — global design tokens & base styles
+   Anoryn Labs — global design tokens & base styles (light / 淡色)
    ========================================================================== */
 
 :root {
-  --bg: #08090c;
-  --bg-soft: #0c0e13;
-  --panel: #11141b;
-  --panel-2: #161a23;
-  --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.16);
-  --text: #f4f2ea;
-  --text-2: #b9bfcc;
-  --muted: #7e8698;
-  --brand: #c9f75a;
-  --brand-soft: rgba(201, 247, 90, 0.12);
-  --brand-ink: #0b0f05;
+  --bg: #f6f5f1;
+  --bg-soft: #fbfaf8;
+  --panel: #ffffff;
+  --panel-2: #f1f0ea;
+  --line: rgba(20, 24, 33, 0.09);
+  --line-strong: rgba(20, 24, 33, 0.18);
+  --text: #14171f;
+  --text-2: #475060;
+  --muted: #7d8492;
+  --brand: #16a34a;
+  --brand-soft: rgba(22, 163, 74, 0.1);
+  --ink: #14171f;
+  --lime: #c9f75a;
   --radius-xl: 28px;
   --radius-lg: 20px;
   --radius-md: 14px;
@@ -54,20 +55,20 @@ body {
   overflow-x: hidden;
 }
 
-/* subtle film grain over everything */
+/* subtle paper grain over everything */
 body::after {
   content: '';
   position: fixed;
   inset: 0;
   z-index: 9999;
   pointer-events: none;
-  opacity: 0.045;
+  opacity: 0.022;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 ::selection {
-  background: var(--brand);
-  color: var(--brand-ink);
+  background: var(--lime);
+  color: var(--ink);
 }
 
 a {
@@ -105,7 +106,7 @@ button {
 }
 
 :focus-visible {
-  outline: 2px solid var(--brand);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -142,7 +143,7 @@ button {
   height: 8px;
   border-radius: 2px;
   background: var(--brand);
-  box-shadow: 0 0 12px rgba(201, 247, 90, 0.7);
+  box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.12);
 }
 
 .eyebrow--plain::before {
@@ -180,24 +181,25 @@ button {
 }
 
 .btn--primary {
-  background: var(--brand);
-  color: var(--brand-ink);
-  box-shadow: 0 8px 30px -10px rgba(201, 247, 90, 0.55);
+  background: var(--ink);
+  color: #ffffff;
+  box-shadow: 0 12px 26px -14px rgba(20, 23, 31, 0.6);
 }
 
 .btn--primary:hover {
-  box-shadow: 0 12px 36px -8px rgba(201, 247, 90, 0.7);
+  background: #232833;
+  box-shadow: 0 16px 32px -14px rgba(20, 23, 31, 0.65);
 }
 
 .btn--ghost {
   border: 1px solid var(--line-strong);
   color: var(--text);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(255, 255, 255, 0.7);
 }
 
 .btn--ghost:hover {
-  border-color: rgba(255, 255, 255, 0.34);
-  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(20, 24, 33, 0.34);
+  background: #ffffff;
 }
 
 .btn svg {
@@ -215,7 +217,7 @@ button {
   padding: 0 10px;
   border-radius: 7px;
   border: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.03);
+  background: #ffffff;
   font-family: var(--font-mono);
   font-size: 11.5px;
   line-height: 1;
@@ -267,8 +269,8 @@ button {
   z-index: 10000;
   padding: 10px 18px;
   border-radius: 10px;
-  background: var(--brand);
-  color: var(--brand-ink);
+  background: var(--ink);
+  color: #ffffff;
   font-weight: 600;
   transition: top 0.2s ease;
 }
@@ -290,12 +292,12 @@ button {
   }
 
   ::-webkit-scrollbar-thumb {
-    background: #232836;
+    background: #cdd2da;
     border-radius: 10px;
     border: 2px solid var(--bg);
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: #343b4e;
+    background: #b3bac6;
   }
 }

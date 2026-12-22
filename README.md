@@ -1,28 +1,26 @@
 # Anoryn Labs
 
-Anoryn 的个人项目展示站 —— 收录本机 D 盘与 E 盘上亲手做的 11 个项目：桌面应用、游戏、学习平台、小程序、AI 工具与实用工具集。
+Anoryn 的个人项目展示站 —— 收录亲手做的 11 个项目：桌面应用、游戏、学习平台、小程序、AI 工具与实用工具集。
 
 - 线上地址：<https://anoryn.github.io/labs/>
-- 技术栈：Astro 7（静态输出）+ 原生 CSS / TypeScript，零客户端框架
+- 技术栈：Astro 7（静态输出）+ 原生 CSS / TypeScript，零客户端框架，淡色主题
 - 部署：GitHub Actions → GitHub Pages（推送到 `main` 自动构建发布）
 
 ## 项目清单
 
-| # | 项目 | 方向 | 一句话介绍 | 本机路径 |
+| # | 项目 | 方向 | 一句话介绍 | 主要技术 |
 |---|------|------|-----------|---------|
-| 01 | AEGIRN 安全中枢 | 桌面应用 | 面向 Windows 的个人主机安全监测与响应中枢（Rust × Tauri 2） | `D:\AEGIRN` |
-| 02 | Dawdle Town · 慢慢小镇 | 游戏 | Godot 4.8 打造的第一人称 3D 异步联机小镇经营游戏 | `E:\Dawdle Town` |
-| 03 | LocalStudy | 桌面应用 | 数据全部留在本机的 AI 学习桌面应用（Tauri 2 + Rust + 本地 llama.cpp） | `E:\Anoryn\LocalStudy` |
-| 04 | 考研知识库 | 小程序 | 387 条本地知识条目的离线考研复习微信小程序 | `D:\project\math-show` |
-| 05 | Growth OS | 学习平台 | 回答“过去 30 天你到底成长了什么”的个人成长评估系统 | `D:\project\Growth OS` |
-| 06 | 学习复盘平台 | 学习平台 | 计划、打卡、看板、AI 诊断、复盘与薄弱点闭环 | `D:\project\learning-platform` |
-| 07 | 循序行 Seqora | 小程序 | 目标分数驱动的学习规划助手（uni-app 多端） | `D:\project\Seqora` |
-| 08 | 考研学习助手 | 小程序 | 微信小程序 + NestJS 全栈 Monorepo 项目 | `D:\project\stu` |
-| 09 | Study OS | 学习平台 | Goal → Plan → Task → Session → Statistics 学习操作系统 | `D:\project\StudyOS` |
-| 10 | 本地 AI 服务套件 | AI 工具 | 一键脚本拉起本地聊天、RAG 知识库与 ComfyUI 生图 / 生视频 | `E:\AIServices` |
-| 11 | 实用工具集 | 工具集 | ATK 鼠标电量监控托盘工具与 818 复习资料等小工具 | `D:\project\tools` |
-
-> 说明：目录扫描时排除了第三方软件、模型 / 缓存目录、项目备份、空目录与重复副本（如 `D:\project\新建文件夹\learning-platform` 为旧副本）。
+| 01 | AEGIRN 安全中枢 | 桌面应用 | 面向 Windows 的个人主机安全监测与响应中枢 | Rust · Tauri 2 · React 18 |
+| 02 | Dawdle Town · 慢慢小镇 | 游戏 | Godot 4.8 打造的第一人称 3D 异步联机小镇经营游戏 | Godot 4.8 · GDScript · Blender |
+| 03 | LocalStudy | 桌面应用 | 数据全部留在本机的 AI 学习桌面应用 | Tauri 2 · Rust · llama.cpp |
+| 04 | 考研知识库 | 小程序 | 387 条本地知识条目的离线考研复习微信小程序 | uni-app · Vue 3 · TypeScript |
+| 05 | Growth OS | 学习平台 | 回答“过去 30 天你到底成长了什么”的个人成长评估系统 | NestJS · Prisma · Vue 3 |
+| 06 | 学习复盘平台 | 学习平台 | 计划、打卡、看板、AI 诊断、复盘与薄弱点闭环 | Vue 3 · Element Plus · ECharts |
+| 07 | 循序行 Seqora | 小程序 | 目标分数驱动的学习规划助手（uni-app 多端） | uni-app · Vue 3 · uniCloud |
+| 08 | 考研学习助手 | 小程序 | 微信小程序 + NestJS 全栈 Monorepo 项目 | 微信小程序 · NestJS 10 · Prisma |
+| 09 | Study OS | 学习平台 | Goal → Plan → Task → Session → Statistics 学习操作系统 | React 18 · TypeScript · CloudBase |
+| 10 | 本地 AI 服务套件 | AI 工具 | 一键脚本拉起本地聊天、RAG 知识库与 ComfyUI 生图 / 生视频 | Batch · Python · ComfyUI |
+| 11 | 实用工具集 | 工具集 | ATK 鼠标电量监控托盘工具与 818 复习资料等小工具 | Python · PyInstaller · Puppeteer |
 
 ## 本地开发
 
@@ -39,7 +37,7 @@ npm run preview   # 预览构建产物
 
 ```text
 src/
-  data/projects.ts          # 全部项目资料（名称、简介、亮点、技术栈、路径）
+  data/projects.ts          # 全部项目资料（名称、简介、亮点、技术栈）
   layouts/BaseLayout.astro  # 页面骨架、SEO、字体与全局脚本
   components/
     SiteHeader.astro        # 顶栏

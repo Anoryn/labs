@@ -22,7 +22,7 @@ const year = new Date().getFullYear();
     </div>
 
     <div class="footer__bottom">
-      <span>© {year} Anoryn · 所有项目均在本机开发与整理</span>
+      <span>© {year} Anoryn · 个人项目档案</span>
       <span class="mono">BUILT WITH ASTRO · HOSTED ON GITHUB PAGES</span>
     </div>
   </div>
@@ -36,7 +36,7 @@ const year = new Date().getFullYear();
     margin-top: clamp(72px, 10vw, 140px);
     border-top: 1px solid var(--line);
     background:
-      radial-gradient(60% 80% at 50% 120%, rgba(201, 247, 90, 0.1), transparent 70%),
+      radial-gradient(60% 80% at 50% 120%, rgba(201, 247, 90, 0.22), transparent 70%),
       var(--bg-soft);
     overflow: hidden;
   }
@@ -64,7 +64,7 @@ const year = new Date().getFullYear();
     height: 10px;
     border-radius: 50%;
     background: var(--brand);
-    box-shadow: 0 0 14px rgba(201, 247, 90, 0.8);
+    box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.14);
   }
 
   .footer__intro p {
@@ -99,7 +99,7 @@ const year = new Date().getFullYear();
     text-align: center;
     white-space: nowrap;
     user-select: none;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.015));
+    background: linear-gradient(180deg, rgba(20, 24, 33, 0.16), rgba(20, 24, 33, 0.015));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -125,7 +125,7 @@ const year = new Date().getFullYear();
 
   @media (max-width: 640px) {
     .footer__word {
-      margin-top: 28px;
+      margin-top: 16px;
     }
   }
 </style>

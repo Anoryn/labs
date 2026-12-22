@@ -7,8 +7,8 @@ import { url } from '../lib/url';
     <a class="brand" href={url('/')} aria-label="Anoryn Labs 首页">
       <span class="brand__mark" aria-hidden="true">
         <svg viewBox="0 0 32 32" width="32" height="32">
-          <rect width="32" height="32" rx="9" fill="#c9f75a"></rect>
-          <path d="M9.2 23.4 15 8.6h2.6l5.8 14.8h-3.1l-1.1-3h-5.9l-1.1 3H9.2Zm4.9-5.5h4.3L16.3 12l-2.2 5.9Z" fill="#0b0f05"></path>
+          <rect width="32" height="32" rx="9" fill="#14171f"></rect>
+          <path d="M9.2 23.4 15 8.6h2.6l5.8 14.8h-3.1l-1.1-3h-5.9l-1.1 3H9.2Zm4.9-5.5h4.3L16.3 12l-2.2 5.9Z" fill="#c9f75a"></path>
         </svg>
       </span>
       <span class="brand__text">
@@ -53,7 +53,7 @@ import { url } from '../lib/url';
   }
 
   .site-header.is-scrolled {
-    background: rgba(8, 9, 12, 0.72);
+    background: rgba(246, 245, 241, 0.82);
     border-bottom-color: var(--line);
     backdrop-filter: blur(18px) saturate(140%);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
@@ -96,6 +96,7 @@ import { url } from '../lib/url';
 
   .brand__text strong {
     font-weight: 800;
+    color: var(--text);
   }
 
   .brand__text .mono {
@@ -111,7 +112,8 @@ import { url } from '../lib/url';
     padding: 4px;
     border-radius: 999px;
     border: 1px solid var(--line);
-    background: rgba(255, 255, 255, 0.025);
+    background: rgba(255, 255, 255, 0.65);
+    box-shadow: 0 6px 18px -14px rgba(20, 24, 33, 0.35);
   }
 
   .nav a {
@@ -127,7 +129,7 @@ import { url } from '../lib/url';
 
   .nav a:hover {
     color: var(--text);
-    background: rgba(255, 255, 255, 0.07);
+    background: rgba(20, 24, 33, 0.06);
   }
 
   .gh {
@@ -139,6 +141,7 @@ import { url } from '../lib/url';
     padding: 0 16px;
     border-radius: 999px;
     border: 1px solid var(--line-strong);
+    background: rgba(255, 255, 255, 0.65);
     font-size: 13.5px;
     font-weight: 600;
     transition:
@@ -148,8 +151,8 @@ import { url } from '../lib/url';
   }
 
   .gh:hover {
-    background: rgba(255, 255, 255, 0.07);
-    border-color: rgba(255, 255, 255, 0.3);
+    background: #ffffff;
+    border-color: rgba(20, 24, 33, 0.32);
     transform: translateY(-1px);
   }
 
