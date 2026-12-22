@@ -18,10 +18,7 @@ const searchText = [
   project.tagline,
   project.summary,
   category.label,
-  ...project.stack,
 ].join(' ');
-const shownStack = project.stack.slice(0, 3);
-const restCount = project.stack.length - shownStack.length;
 const num = String(index + 1).padStart(2, '0');
 ---
 
@@ -51,11 +48,6 @@ const num = String(index + 1).padStart(2, '0');
 
       <p class="pcard__tagline">{project.tagline}</p>
       <p class="pcard__summary">{project.summary}</p>
-
-      <ul class="pcard__stack" aria-label="技术栈">
-        {shownStack.map((t) => <li class="chip">{t}</li>)}
-        {restCount > 0 && <li class="chip chip--more">+{restCount}</li>}
-      </ul>
 
       <div class="pcard__foot">
         <span class="mono">{project.year} · {project.status}</span>
@@ -210,23 +202,6 @@ const num = String(index + 1).padStart(2, '0');
     font-size: 14px;
     line-height: 1.75;
     color: var(--text-2);
-    display: -webkit-box;
-    -webkit-line-clamp: 4;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-  }
-
-  .pcard__stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 18px;
-  }
-
-  .chip--more {
-    color: var(--muted);
-    border-style: dashed;
-    background: transparent;
   }
 
   .pcard__foot {

@@ -64,6 +64,12 @@ const description = project.summary;
           <section class="block" data-reveal>
             <h2><span class="block__no mono">01</span>项目概览</h2>
             {project.overview.map((p) => <p class="block__p">{p}</p>)}
+            <div class="overview-stack">
+              <p class="overview-stack__label mono">TECH STACK · 技术栈</p>
+              <ul class="stack">
+                {project.stack.map((t) => <li class="chip chip--lg">{t}</li>)}
+              </ul>
+            </div>
           </section>
 
           <section class="block" data-reveal>
@@ -77,13 +83,6 @@ const description = project.summary;
                   </li>
                 ))
               }
-            </ul>
-          </section>
-
-          <section class="block" data-reveal>
-            <h2><span class="block__no mono">03</span>技术栈</h2>
-            <ul class="stack">
-              {project.stack.map((t) => <li class="chip chip--lg">{t}</li>)}
             </ul>
           </section>
         </div>
@@ -324,6 +323,19 @@ const description = project.summary;
 
   .block__p + .block__p {
     margin-top: 16px;
+  }
+
+  .overview-stack {
+    margin-top: 26px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--line-strong);
+  }
+
+  .overview-stack__label {
+    margin-bottom: 14px;
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    color: var(--muted);
   }
 
   .highlights {

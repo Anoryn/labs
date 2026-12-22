@@ -38,7 +38,7 @@ src/
     ProjectCard.astro       # 项目卡片
     ProjectCover.astro      # 4 套按项目生成的 SVG 封面图案
   pages/
-    index.astro             # 首页：Hero / 项目档案（筛选 + 搜索）/ 技术栈 / 关于
+    index.astro             # 首页：Hero / 项目档案（筛选 + 搜索）/ 关于
     projects/[slug].astro   # 项目详情页
     404.astro               # 404 页面
   styles/global.css         # 设计变量与基础样式
@@ -48,10 +48,9 @@ public/favicon.svg
 
 ## 如何新增或修改项目
 
-1. 打开 `src/data/projects.ts`，在 `projects` 数组中新增 / 编辑一项（`cover` 可选 `radar`、`islands`、`mesh`、`formula`）。
+1. 打开 `src/data/projects.ts`，在 `projects` 数组中新增 / 编辑一项（`cover` 可选 `radar`、`islands`、`mesh`、`formula`）。`overview` 写 2–3 句短句即可，技术栈填在 `stack` 里，会显示在详情页的概览下方。
 2. 若新增了分类，在 `categories` 中补充并在 `CategoryId` 中加入对应 id。
-3. 若引入了新的技术标签，同步更新 `src/pages/index.astro` 里的 `techGroups`（构建期会校验标签必须恰好全部归类）。
-4. `npm run dev` 本地确认后提交推送，GitHub Actions 会自动发布。
+3. `npm run dev` 本地确认后提交推送，GitHub Actions 会自动发布。
 
 ## 许可
 
