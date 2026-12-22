@@ -3,7 +3,7 @@
 Anoryn 的个人项目展示站 —— 收录本机 D 盘与 E 盘上亲手做的 11 个项目：桌面应用、游戏、学习平台、小程序、AI 工具与实用工具集。
 
 - 线上地址：<https://anoryn.github.io/labs/>
-- 技术栈：Astro 6（静态输出）+ 原生 CSS / TypeScript，零客户端框架
+- 技术栈：Astro 7（静态输出）+ 原生 CSS / TypeScript，零客户端框架
 - 部署：GitHub Actions → GitHub Pages（推送到 `main` 自动构建发布）
 
 ## 项目清单
@@ -33,7 +33,7 @@ npm run build     # 输出到 dist/
 npm run preview   # 预览构建产物
 ```
 
-> 需要 Node.js ≥ 22.12。站点配置了 `base: '/labs'` 以匹配 GitHub Pages 项目站点路径。
+> 需要 Node.js ≥ 22.23.4（本地使用 Node 26 LTS，CI 使用 Node 26）。站点配置了 `base: '/labs'` 以匹配 GitHub Pages 项目站点路径。
 
 ## 目录结构
 
