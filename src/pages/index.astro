@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { projects, categories, allTech, getCategory } from '../data/projects';
+import { projects, categories, getCategory } from '../data/projects';
 
 const ordered = [...projects].sort((a, b) => Number(!!b.featured) - Number(!!a.featured));
 
@@ -10,13 +10,115 @@ const catCounts = categories
   .filter((c) => c.count > 0);
 const maxCount = Math.max(...catCounts.map((c) => c.count));
 
-// 技术标签按出现频次排序
+// 技术标签出现频次
 const freq = new Map<string, number>();
 for (const p of projects) for (const t of p.stack) freq.set(t, (freq.get(t) ?? 0) + 1);
-const rankedTech = [...freq.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'en'));
-const techCount = rankedTech.length;
-const half = Math.ceil(rankedTech.length / 2);
-const marqueeRows = [rankedTech.slice(0, half), rankedTech.slice(half)];
+const techCount = freq.size;
+
+// 按领域归类（每个标签只出现一次）
+const techGroups = [
+  {
+    id: 'client',
+    label: '前端与客户端',
+    en: 'Frontend & Client',
+    accent: '#1d4ed8',
+    items: [
+      'TypeScript',
+      'React 19',
+      'React 18',
+      'Vue 3',
+      'Tauri 2',
+      'uni-app',
+      '微信小程序',
+      'Ant Design',
+      'Mantine 9',
+      'Naive UI',
+      'Element Plus',
+      'Tailwind CSS 4',
+      'ECharts',
+      'Pinia',
+      'Zustand',
+      'Vue Router',
+      'TanStack Query',
+      'Vite 8',
+      'Vite',
+      'openapi-ts-request',
+    ],
+  },
+  {
+    id: 'server',
+    label: '后端与数据',
+    en: 'Backend & Data',
+    accent: '#047857',
+    items: [
+      'NestJS 10',
+      'NestJS',
+      'Axum',
+      'Node.js',
+      'Prisma 5',
+      'Prisma',
+      'MySQL',
+      'Redis',
+      'SQLite',
+      'sqlite-vec',
+      'JWT',
+      'Docker',
+      '微信云开发 CloudBase',
+      '云函数',
+      'uniCloud',
+    ],
+  },
+  {
+    id: 'ai',
+    label: 'AI 与模型',
+    en: 'AI & Models',
+    accent: '#c2410c',
+    items: ['llama.cpp', 'Open WebUI', 'ComfyUI', 'bge-m3', 'bge-reranker-v2-m3', 'Z-Image Turbo', 'Wan 2.2'],
+  },
+  {
+    id: 'game',
+    label: '游戏与图形',
+    en: 'Game & Graphics',
+    accent: '#b45309',
+    items: ['Godot 4.8', 'GDScript', 'Blender 5.3', 'GLSL', 'GLB', '3D Art Pipeline'],
+  },
+  {
+    id: 'lang',
+    label: '语言与系统工具',
+    en: 'Languages & Tooling',
+    accent: '#6d28d9',
+    items: [
+      'Rust',
+      'Python',
+      'Windows Batch',
+      'ETW',
+      'hidapi',
+      'psutil',
+      'pystray',
+      'Pillow',
+      'PyInstaller',
+      'Puppeteer',
+      'pnpm workspace',
+    ],
+  },
+];
+
+// 构建期校验：确保所有技术标签都被归类，且没有不存在的标签
+const groupedNames = new Set(techGroups.flatMap((g) => g.items));
+const missingTech = [...freq.keys()].filter((t) => !groupedNames.has(t));
+const unknownTech = [...groupedNames].filter((t) => !freq.has(t));
+if (missingTech.length || unknownTech.length) {
+  throw new Error(
+    `技术栈分组不完整：未归类 [${missingTech.join(', ')}]，未知标签 [${unknownTech.join(', ')}]`,
+  );
+}
+
+const techGroupsView = techGroups.map((g) => ({
+  ...g,
+  items: g.items
+    .map((name) => ({ name, count: freq.get(name) ?? 0 }))
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'en')),
+}));
 
 const consoleRows = ordered.slice(0, 7);
 const consoleRest = ordered.length - consoleRows.length;
@@ -148,6 +250,28 @@ const consoleRest = ordered.length - consoleRows.length;
 
       <div class="grid" id="project-grid">
         {ordered.map((p, i) => <ProjectCard project={p} index={i} delay={(i % 3) * 70} />)}
+
+        <a
+          class="cta-card"
+          data-extra
+          href="https://github.com/Anoryn"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-reveal
+          style="--reveal-delay:140ms"
+        >
+          <span class="cta-card__badge mono">MORE IN THE LAB</span>
+          <div class="cta-card__body">
+            <h3>还有更多想法<br />正在实验室里孵化。</h3>
+            <p>新的项目与实验会陆续收录进来，也欢迎到 GitHub 逛逛其他仓库。</p>
+          </div>
+          <span class="cta-card__link">
+            前往 GitHub
+            <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4"></path>
+            </svg>
+          </span>
+        </a>
       </div>
 
       <div class="empty" id="empty-state" hidden>
@@ -164,32 +288,35 @@ const consoleRest = ordered.length - consoleRows.length;
       <div class="section__head" data-reveal>
         <div>
           <p class="eyebrow">02 — TECH STACK</p>
-          <h2>用过的家伙什</h2>
+          <h2>技术栈</h2>
         </div>
-        <p class="section__note">这些项目里出现过的技术标签，按出现的项目数量排序。</p>
+        <p class="section__note">按领域整理的 {techCount} 个技术标签，数字代表它出现在几个项目中。</p>
       </div>
-    </div>
 
-    <div class="marquee" data-reveal>
-      <div class="marquee__track">
+      <div class="stackgrid">
         {
-          [...marqueeRows[0], ...marqueeRows[0]].map(([name, count]) => (
-            <span class="tech">
-              <b>{name}</b>
-              <i class="mono">×{count}</i>
-            </span>
-          ))
-        }
-      </div>
-    </div>
-    <div class="marquee marquee--reverse" data-reveal>
-      <div class="marquee__track">
-        {
-          [...marqueeRows[1], ...marqueeRows[1]].map(([name, count]) => (
-            <span class="tech">
-              <b>{name}</b>
-              <i class="mono">×{count}</i>
-            </span>
+          techGroupsView.map((g, gi) => (
+            <article
+              class:list={['stackcard', `stackcard--${g.id}`]}
+              style={`--g:${g.accent};--reveal-delay:${gi * 60}ms`}
+              data-reveal
+            >
+              <header class="stackcard__head">
+                <div>
+                  <h3><i aria-hidden="true"></i>{g.label}</h3>
+                  <p class="mono">{g.en}</p>
+                </div>
+                <span class="stackcard__count mono">{String(g.items.length).padStart(2, '0')}</span>
+              </header>
+              <ul class="stackcard__tags">
+                {g.items.map((t) => (
+                  <li>
+                    <b>{t.name}</b>
+                    <i class="mono">×{t.count}</i>
+                  </li>
+                ))}
+              </ul>
+            </article>
           ))
         }
       </div>
@@ -241,6 +368,7 @@ const consoleRest = ordered.length - consoleRows.length;
   // ---------- 项目筛选与搜索 ----------
   const grid = document.getElementById('project-grid');
   const cards = Array.from(document.querySelectorAll<HTMLElement>('#project-grid .pcard'));
+  const extraCard = document.querySelector<HTMLElement>('[data-extra]');
   const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter'));
   const searchInput = document.getElementById('project-search') as HTMLInputElement | null;
   const resultLine = document.getElementById('result-line');
@@ -264,6 +392,13 @@ const consoleRest = ordered.length - consoleRows.length;
         visible++;
         card.classList.add('is-visible');
       }
+    }
+
+    // 仅在“全部 + 无关键词”时显示末尾的引导卡片，避免筛选结果里出现空洞
+    if (extraCard) {
+      const showExtra = activeFilter === 'all' && terms.length === 0;
+      extraCard.hidden = !showExtra;
+      if (showExtra) extraCard.classList.add('is-visible');
     }
 
     if (grid) grid.style.display = visible === 0 ? 'none' : '';
@@ -322,7 +457,7 @@ const consoleRest = ordered.length - consoleRows.length;
   /* ============ HERO ============ */
   .hero {
     position: relative;
-    padding: clamp(48px, 7vw, 92px) 0 clamp(36px, 5vw, 64px);
+    padding: clamp(40px, 6vw, 80px) 0 clamp(28px, 4vw, 52px);
     overflow: hidden;
   }
 
@@ -359,10 +494,10 @@ const consoleRest = ordered.length - consoleRows.length;
   }
 
   h1 {
-    margin-top: 22px;
-    font-size: clamp(46px, 6.6vw, 92px);
+    margin-top: 20px;
+    font-size: clamp(44px, 6vw, 84px);
     font-weight: 900;
-    line-height: 1.03;
+    line-height: 1.04;
     letter-spacing: -0.035em;
     color: var(--text);
   }
@@ -375,11 +510,11 @@ const consoleRest = ordered.length - consoleRows.length;
   }
 
   .hero__lead {
-    max-width: 590px;
+    max-width: 580px;
     text-wrap: pretty;
-    margin-top: 26px;
+    margin-top: 22px;
     color: var(--text-2);
-    font-size: clamp(15.5px, 1.25vw, 17.5px);
+    font-size: clamp(15px, 1.2vw, 17px);
     line-height: 1.85;
   }
 
@@ -392,15 +527,15 @@ const consoleRest = ordered.length - consoleRows.length;
     display: flex;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 34px;
+    margin-top: 30px;
   }
 
   .hero__stats {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
-    margin: 46px 0 0;
-    padding-top: 24px;
+    margin: 40px 0 0;
+    padding-top: 20px;
     border-top: 1px solid var(--line-strong);
   }
 
@@ -412,7 +547,7 @@ const consoleRest = ordered.length - consoleRows.length;
 
   .hero__stats dd {
     margin: 6px 0 0;
-    font-size: clamp(26px, 2.6vw, 34px);
+    font-size: clamp(24px, 2.4vw, 32px);
     font-weight: 800;
     line-height: 1.1;
     letter-spacing: -0.02em;
@@ -662,21 +797,21 @@ const consoleRest = ordered.length - consoleRows.length;
   /* ============ SECTIONS ============ */
   .section {
     position: relative;
-    padding-top: clamp(64px, 9vw, 120px);
+    padding-top: clamp(56px, 8vw, 104px);
   }
 
   .section__head {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 20px 32px;
+    gap: 16px 32px;
     flex-wrap: wrap;
-    margin-bottom: 34px;
+    margin-bottom: 30px;
   }
 
   .section__head h2 {
-    margin-top: 14px;
-    font-size: clamp(32px, 4.2vw, 52px);
+    margin-top: 12px;
+    font-size: clamp(30px, 3.6vw, 46px);
     font-weight: 900;
     line-height: 1.1;
     letter-spacing: -0.03em;
@@ -807,7 +942,7 @@ const consoleRest = ordered.length - consoleRows.length;
   }
 
   .result-line {
-    margin: 18px 0 20px;
+    margin: 16px 0 18px;
     font-size: 12.5px;
     color: var(--muted);
   }
@@ -817,6 +952,72 @@ const consoleRest = ordered.length - consoleRows.length;
     grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
     gap: 22px;
     align-items: stretch;
+  }
+
+  /* ---------- 末尾引导卡片 ---------- */
+  .cta-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    min-height: 100%;
+    padding: 28px;
+    border-radius: var(--radius-xl);
+    border: 1px dashed var(--line-strong);
+    background: linear-gradient(160deg, rgba(201, 247, 90, 0.3), rgba(255, 255, 255, 0.65) 46%, rgba(129, 140, 248, 0.14));
+    transition:
+      transform 0.5s var(--ease),
+      border-color 0.3s ease,
+      box-shadow 0.5s var(--ease);
+  }
+
+  .cta-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(20, 24, 33, 0.38);
+    box-shadow: 0 26px 50px -34px rgba(20, 24, 33, 0.4);
+  }
+
+  .cta-card__badge {
+    align-self: flex-start;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.78);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--text-2);
+  }
+
+  .cta-card__body h3 {
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.32;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .cta-card__body p {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.75;
+    color: var(--text-2);
+  }
+
+  .cta-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .cta-card__link svg {
+    transition: transform 0.35s var(--ease);
+  }
+
+  .cta-card:hover .cta-card__link svg {
+    transform: translateX(4px);
   }
 
   .empty {
@@ -838,68 +1039,126 @@ const consoleRest = ordered.length - consoleRows.length;
     color: var(--text-2);
   }
 
-  /* ============ STACK MARQUEE ============ */
-  .marquee {
-    overflow: hidden;
-    padding: 8px 0;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  /* ============ TECH STACK ============ */
+  .stackgrid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 18px;
   }
 
-  .marquee__track {
-    display: flex;
-    gap: 12px;
-    width: max-content;
-    animation: marquee 46s linear infinite;
-  }
-
-  .marquee--reverse .marquee__track {
-    animation-direction: reverse;
-    animation-duration: 54s;
-  }
-
-  .marquee:hover .marquee__track {
-    animation-play-state: paused;
-  }
-
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
-    }
-  }
-
-  .tech {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    height: 50px;
-    padding: 0 20px;
-    border-radius: 14px;
+  .stackcard {
+    position: relative;
+    grid-column: span 4;
+    padding: 24px;
+    border-radius: 22px;
     border: 1px solid var(--line);
     background: #ffffff;
-    box-shadow: 0 10px 24px -22px rgba(20, 24, 33, 0.4);
-    white-space: nowrap;
-    transition: border-color 0.25s ease, transform 0.35s var(--ease);
+    box-shadow:
+      0 1px 2px rgba(20, 23, 31, 0.04),
+      0 18px 38px -34px rgba(20, 23, 31, 0.32);
+    overflow: hidden;
+    transition:
+      border-color 0.3s ease,
+      box-shadow 0.4s ease;
   }
 
-  .tech:hover {
-    border-color: rgba(20, 24, 33, 0.28);
-    transform: translateY(-2px);
+  .stackcard::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--g), transparent 78%);
+    opacity: 0.85;
   }
 
-  .tech b {
-    font-size: 14px;
+  .stackcard--client,
+  .stackcard--server {
+    grid-column: span 6;
+  }
+
+  .stackcard:hover {
+    border-color: color-mix(in srgb, var(--g) 30%, transparent);
+    box-shadow: 0 24px 46px -38px color-mix(in srgb, var(--g) 55%, transparent);
+  }
+
+  .stackcard__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .stackcard__head h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  .stackcard__head h3 i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--g);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--g) 14%, transparent);
+  }
+
+  .stackcard__head p {
+    margin-top: 6px;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .stackcard__count {
+    padding-top: 4px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .stackcard__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .stackcard__tags li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #fbfbf9;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease,
+      transform 0.3s var(--ease);
+  }
+
+  .stackcard__tags li:hover {
+    border-color: color-mix(in srgb, var(--g) 40%, transparent);
+    background: color-mix(in srgb, var(--g) 5%, #ffffff);
+    transform: translateY(-1px);
+  }
+
+  .stackcard__tags b {
+    font-size: 12.5px;
     font-weight: 600;
     color: var(--text);
   }
 
-  .tech i {
+  .stackcard__tags i {
     font-style: normal;
-    font-size: 10.5px;
-    color: var(--muted);
+    font-size: 10px;
+    color: var(--g);
+    opacity: 0.85;
   }
 
   /* ============ ABOUT ============ */
@@ -911,8 +1170,8 @@ const consoleRest = ordered.length - consoleRows.length;
   }
 
   .about__copy h2 {
-    margin-top: 16px;
-    font-size: clamp(32px, 4vw, 50px);
+    margin-top: 12px;
+    font-size: clamp(30px, 3.6vw, 44px);
     font-weight: 900;
     line-height: 1.14;
     letter-spacing: -0.03em;
@@ -920,14 +1179,14 @@ const consoleRest = ordered.length - consoleRows.length;
   }
 
   .about__copy p:not(.eyebrow) {
-    margin-top: 20px;
+    margin-top: 18px;
     color: var(--text-2);
     font-size: 15.5px;
     line-height: 1.9;
   }
 
   .about__panel {
-    padding: 28px;
+    padding: 26px;
     border-radius: var(--radius-xl);
     border: 1px solid var(--line);
     background:
@@ -946,8 +1205,8 @@ const consoleRest = ordered.length - consoleRows.length;
 
   .bars {
     display: grid;
-    gap: 18px;
-    margin-top: 24px;
+    gap: 16px;
+    margin-top: 22px;
   }
 
   .bar__top {
@@ -997,8 +1256,8 @@ const consoleRest = ordered.length - consoleRows.length;
   }
 
   .panel__foot {
-    margin-top: 26px;
-    padding-top: 18px;
+    margin-top: 24px;
+    padding-top: 16px;
     border-top: 1px dashed var(--line-strong);
   }
 
@@ -1034,6 +1293,25 @@ const consoleRest = ordered.length - consoleRows.length;
     .about {
       grid-template-columns: 1fr;
     }
+
+    .stackcard,
+    .stackcard--client,
+    .stackcard--server {
+      grid-column: span 6;
+    }
+
+    .stackcard:last-child {
+      grid-column: span 12;
+    }
+  }
+
+  @media (max-width: 680px) {
+    .stackcard,
+    .stackcard--client,
+    .stackcard--server,
+    .stackcard:last-child {
+      grid-column: span 12;
+    }
   }
 
   @media (max-width: 640px) {
@@ -1061,13 +1339,7 @@ const consoleRest = ordered.length - consoleRows.length;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .marquee {
-      overflow-x: auto;
-      -webkit-mask-image: none;
-      mask-image: none;
-    }
-
-    .marquee__track {
+    .float-chip {
       animation: none;
     }
   }

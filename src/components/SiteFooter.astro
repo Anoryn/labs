@@ -5,20 +5,27 @@ const year = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="container">
-    <div class="footer__top">
+    <div class="footer__main">
       <div class="footer__intro">
         <a class="footer__brand" href={url('/')}>
-          <span class="footer__dot" aria-hidden="true"></span>
+          <span class="footer__mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="26" height="26">
+              <rect width="32" height="32" rx="9" fill="#14171f"></rect>
+              <path d="M9.2 23.4 15 8.6h2.6l5.8 14.8h-3.1l-1.1-3h-5.9l-1.1 3H9.2Zm4.9-5.5h4.3L16.3 12l-2.2 5.9Z" fill="#c9f75a"></path>
+            </svg>
+          </span>
           <span>ANORYN LABS</span>
         </a>
         <p>个人项目档案 · 把想法做成能跑的东西。</p>
       </div>
-      <div class="footer__links">
-        <a href={`${url('/')}#projects`}>全部项目</a>
+
+      <nav class="footer__links" aria-label="页脚导航">
+        <a href={`${url('/')}#projects`}>项目</a>
         <a href={`${url('/')}#stack`}>技术栈</a>
+        <a href={`${url('/')}#about`}>关于</a>
         <a href="https://github.com/Anoryn/labs" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href="#top" id="to-top">回到顶部 ↑</a>
-      </div>
+      </nav>
     </div>
 
     <div class="footer__bottom">
@@ -26,28 +33,25 @@ const year = new Date().getFullYear();
       <span class="mono">BUILT WITH ASTRO · HOSTED ON GITHUB PAGES</span>
     </div>
   </div>
-
-  <div class="footer__word" aria-hidden="true">ANORYN LABS</div>
 </footer>
 
 <style>
   .site-footer {
     position: relative;
-    margin-top: clamp(72px, 10vw, 140px);
+    margin-top: clamp(64px, 8vw, 112px);
     border-top: 1px solid var(--line);
     background:
-      radial-gradient(60% 80% at 50% 120%, rgba(201, 247, 90, 0.22), transparent 70%),
+      radial-gradient(50% 120% at 12% 0%, rgba(201, 247, 90, 0.18), transparent 70%),
       var(--bg-soft);
-    overflow: hidden;
   }
 
-  .footer__top {
+  .footer__main {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 32px;
+    gap: 24px 40px;
     flex-wrap: wrap;
-    padding-top: 48px;
+    padding: 40px 0 28px;
   }
 
   .footer__brand {
@@ -56,19 +60,18 @@ const year = new Date().getFullYear();
     gap: 10px;
     font-weight: 800;
     letter-spacing: 0.08em;
-    font-size: 15px;
+    font-size: 14px;
+    color: var(--text);
   }
 
-  .footer__dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: var(--brand);
-    box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.14);
+  .footer__mark {
+    display: block;
+    width: 26px;
+    height: 26px;
   }
 
   .footer__intro p {
-    margin-top: 10px;
+    margin-top: 12px;
     color: var(--muted);
     font-size: 14px;
   }
@@ -76,33 +79,23 @@ const year = new Date().getFullYear();
   .footer__links {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 24px;
-    font-size: 14px;
-    color: var(--text-2);
+    align-items: center;
+    gap: 6px 4px;
   }
 
   .footer__links a {
-    transition: color 0.2s ease;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    color: var(--text-2);
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
   }
 
   .footer__links a:hover {
-    color: var(--brand);
-  }
-
-  .footer__word {
-    margin-top: 20px;
-    padding-bottom: 6px;
-    font-size: clamp(46px, 13.2vw, 200px);
-    font-weight: 900;
-    line-height: 0.86;
-    letter-spacing: -0.045em;
-    text-align: center;
-    white-space: nowrap;
-    user-select: none;
-    background: linear-gradient(180deg, rgba(20, 24, 33, 0.16), rgba(20, 24, 33, 0.015));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--text);
+    background: rgba(20, 24, 33, 0.06);
   }
 
   .footer__bottom {
@@ -111,8 +104,7 @@ const year = new Date().getFullYear();
     align-items: center;
     flex-wrap: wrap;
     gap: 8px 24px;
-    margin-top: 28px;
-    padding-top: 20px;
+    padding: 18px 0 22px;
     border-top: 1px solid var(--line);
     color: var(--muted);
     font-size: 12.5px;
@@ -124,8 +116,12 @@ const year = new Date().getFullYear();
   }
 
   @media (max-width: 640px) {
-    .footer__word {
-      margin-top: 16px;
+    .footer__main {
+      padding: 32px 0 22px;
+    }
+
+    .footer__links {
+      margin-left: -12px;
     }
   }
 </style>
