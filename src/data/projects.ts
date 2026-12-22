@@ -1,4 +1,4 @@
-export type CategoryId = 'desktop' | 'game' | 'miniapp' | 'ai';
+export type CategoryId = 'desktop' | 'game' | 'miniapp';
 
 export interface Category {
   id: CategoryId;
@@ -10,10 +10,9 @@ export const categories: Category[] = [
   { id: 'desktop', label: '桌面应用', en: 'Desktop' },
   { id: 'game', label: '游戏', en: 'Game' },
   { id: 'miniapp', label: '小程序', en: 'Mini App' },
-  { id: 'ai', label: 'AI 工具', en: 'AI Tools' },
 ];
 
-export type CoverPattern = 'radar' | 'islands' | 'mesh' | 'formula' | 'terminal';
+export type CoverPattern = 'radar' | 'islands' | 'mesh' | 'formula';
 
 export interface ProjectFact {
   label: string;
@@ -226,49 +225,6 @@ export const projects: Project[] = [
       { label: '科目', value: '数学二 / 818 数据结构 / 英语作文' },
       { label: '架构', value: '主包 + pkg-content 内容分包' },
       { label: '数据', value: '全本地，无后端' },
-    ],
-  },
-  {
-    slug: 'ai-services',
-    name: '本地 AI 服务套件',
-    en: 'Local AI Services',
-    tagline: '一行脚本拉起本地 AI 全家桶',
-    summary:
-      '一组 Windows 一键脚本 + Python 客户端：本地聊天、RAG 知识库（bge-m3 嵌入 + bge-reranker 重排 + Open WebUI）与 ComfyUI 生图 / 生视频，按 12GB 显存约束编排。',
-    overview: [
-      '本地 AI 服务套件是一组面向 Windows 的启动脚本与工具集，把本机零散的模型服务编排成“双击即用”的本地 AI 工作站，并按 12GB 显存这一硬约束安排使用方式。',
-      '三个一键入口：本地聊天（基于 llama.cpp 的 LlamaApp，OpenAI 兼容接口，端口 9931）、知识库（bge-m3 嵌入 9932 + bge-reranker-v2-m3 重排 9933 + Open WebUI 8080，开启混合检索与外部重排）、生图视频（ComfyUI 8188，自动等待端口就绪后打开浏览器）。',
-      'comfy_client.py 是纯标准库实现的 ComfyUI 客户端，命令行即可文生图（Z-Image Turbo）、文生视频 / 图生视频（Wan 2.2 TI2V-5B），也可作为 Python 模块导入；另有 start-all.bat 与 stop-rag.bat 一键启停 RAG 服务。',
-    ],
-    category: 'ai',
-    year: '2026',
-    status: '日常使用',
-    accent: '#c2410c',
-    accent2: '#a16207',
-    cover: 'terminal',
-    monogram: 'AI',
-    highlights: [
-      '三个“一键”入口：本地聊天 / 知识库 / 生图视频',
-      'RAG 栈：bge-m3 嵌入 + bge-reranker-v2-m3 重排 + Open WebUI 混合检索',
-      'comfy_client.py 纯标准库调用 ComfyUI，支持文生图、文生视频与图生视频',
-      '脚本内置端口就绪探测与自动打开浏览器',
-    ],
-    stack: [
-      'Windows Batch',
-      'Python',
-      'llama.cpp',
-      'Open WebUI',
-      'ComfyUI',
-      'bge-m3',
-      'bge-reranker-v2-m3',
-      'Z-Image Turbo',
-      'Wan 2.2',
-    ],
-    facts: [
-      { label: '形态', value: 'Windows 一键脚本 + Python 客户端' },
-      { label: '聊天服务', value: 'LlamaApp（llama.cpp）· 127.0.0.1:9931' },
-      { label: '知识库', value: '嵌入 9932 · 重排 9933 · Open WebUI 8080' },
-      { label: '生图 / 视频', value: 'ComfyUI 8188 · Z-Image Turbo / Wan 2.2 TI2V-5B' },
     ],
   },
 ];
