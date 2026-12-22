@@ -32,17 +32,12 @@ const techGroups = [
       '微信小程序',
       'Ant Design',
       'Mantine 9',
-      'Naive UI',
-      'Element Plus',
-      'Tailwind CSS 4',
       'ECharts',
       'Pinia',
       'Zustand',
-      'Vue Router',
       'TanStack Query',
       'Vite 8',
       'Vite',
-      'openapi-ts-request',
     ],
   },
   {
@@ -50,23 +45,7 @@ const techGroups = [
     label: '后端与数据',
     en: 'Backend & Data',
     accent: '#047857',
-    items: [
-      'NestJS 10',
-      'NestJS',
-      'Axum',
-      'Node.js',
-      'Prisma 5',
-      'Prisma',
-      'MySQL',
-      'Redis',
-      'SQLite',
-      'sqlite-vec',
-      'JWT',
-      'Docker',
-      '微信云开发 CloudBase',
-      '云函数',
-      'uniCloud',
-    ],
+    items: ['Axum', 'SQLite', 'sqlite-vec'],
   },
   {
     id: 'ai',
@@ -87,19 +66,7 @@ const techGroups = [
     label: '语言与系统工具',
     en: 'Languages & Tooling',
     accent: '#6d28d9',
-    items: [
-      'Rust',
-      'Python',
-      'Windows Batch',
-      'ETW',
-      'hidapi',
-      'psutil',
-      'pystray',
-      'Pillow',
-      'PyInstaller',
-      'Puppeteer',
-      'pnpm workspace',
-    ],
+    items: ['Rust', 'Python', 'Windows Batch', 'ETW'],
   },
 ];
 
@@ -120,7 +87,7 @@ const techGroupsView = techGroups.map((g) => ({
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'en')),
 }));
 
-const consoleRows = ordered.slice(0, 7);
+const consoleRows = ordered.slice(0, 5);
 const consoleRest = ordered.length - consoleRows.length;
 ---
 
@@ -135,7 +102,7 @@ const consoleRest = ordered.length - consoleRows.length;
           把想法做成<br /><span class="hl">能跑的东西</span>。
         </h1>
         <p class="hero__lead" data-reveal style="--reveal-delay:150ms">
-          这里是 <strong>Anoryn</strong> 的个人实验室。收录了我亲手做出来的 {projects.length} 个项目——从主机安全桌面端、Godot 游戏，到学习平台、小程序与本地 AI 工具。每一个都真实存在，正在运行或持续迭代。
+          这里是 <strong>Anoryn</strong> 的个人实验室。收录了我亲手做出来的 {projects.length} 个项目——从主机安全桌面端、Godot 游戏，到本机 AI 学习桌面应用、离线微信小程序与本地 AI 服务套件。每一个都真实存在，正在运行或持续迭代。
         </p>
         <div class="hero__cta" data-reveal style="--reveal-delay:230ms">
           <a class="btn btn--primary" href="#projects">
@@ -191,11 +158,15 @@ const consoleRest = ordered.length - consoleRows.length;
                   </li>
                 ))
               }
-              <li class="console__rest">
-                <span class="console__idx mono">··</span>
-                <span class="console__name">+ {consoleRest} more…</span>
-                <span class="console__cat mono">ALL</span>
-              </li>
+              {
+                consoleRest > 0 && (
+                  <li class="console__rest">
+                    <span class="console__idx mono">··</span>
+                    <span class="console__name">+ {consoleRest} more…</span>
+                    <span class="console__cat mono">ALL</span>
+                  </li>
+                )
+              }
             </ul>
             <div class="console__foot mono">
               <span><i class="ok">✓</i> build: astro 7.5.3</span>
@@ -330,7 +301,7 @@ const consoleRest = ordered.length - consoleRows.length;
         <p class="eyebrow">03 — ABOUT THE LAB</p>
         <h2>把每个想法，<br />做成作品。</h2>
         <p>
-          Anoryn Labs 是我的个人项目档案。这里收录的 {projects.length} 个项目，都是我亲手设计和实现的——涵盖桌面应用、游戏、学习平台、小程序、AI 工具与实用工具集。
+          Anoryn Labs 是我的个人项目档案。这里收录的 {projects.length} 个项目，都是我亲手设计和实现的——涵盖桌面应用、游戏、微信小程序与本地 AI 工具。
         </p>
         <p>
           它们大多围绕同一个主题：用软件解决自己在学习、效率和折腾工具时遇到的真问题；也有纯粹为了好玩而做的游戏与实验。每个项目的名称、定位、技术栈与亮点，都整理自各自的

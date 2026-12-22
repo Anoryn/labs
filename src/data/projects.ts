@@ -1,4 +1,4 @@
-export type CategoryId = 'desktop' | 'game' | 'learning' | 'miniapp' | 'ai' | 'tools';
+export type CategoryId = 'desktop' | 'game' | 'miniapp' | 'ai';
 
 export interface Category {
   id: CategoryId;
@@ -9,24 +9,11 @@ export interface Category {
 export const categories: Category[] = [
   { id: 'desktop', label: '桌面应用', en: 'Desktop' },
   { id: 'game', label: '游戏', en: 'Game' },
-  { id: 'learning', label: '学习平台', en: 'Learning' },
   { id: 'miniapp', label: '小程序', en: 'Mini App' },
   { id: 'ai', label: 'AI 工具', en: 'AI Tools' },
-  { id: 'tools', label: '工具集', en: 'Toolbox' },
 ];
 
-export type CoverPattern =
-  | 'radar'
-  | 'islands'
-  | 'mesh'
-  | 'bars'
-  | 'checklist'
-  | 'formula'
-  | 'compass'
-  | 'stack'
-  | 'loop'
-  | 'terminal'
-  | 'blocks';
+export type CoverPattern = 'radar' | 'islands' | 'mesh' | 'formula' | 'terminal';
 
 export interface ProjectFact {
   label: string;
@@ -68,8 +55,8 @@ export const projects: Project[] = [
     overview: [
       'AEGIRN 是一套本地运行的个人安全系统，由 Tauri 2 桌面端、Rust 多 crate 后端服务与本地 SQLite 数据存储组成。它把主机上分散的进程、网络、DNS 与文件活动汇总成统一的安全事件，再交给规则引擎识别风险。',
       '后端以 Cargo Workspace 拆分出 18 个 crate：采集（collector-windows / collector-core）、事件模型、事件流水线、关联、检测、响应、存储、插件运行时、认证、审计、诊断与 LLM 等模块各司其职，作为一个 Windows 服务常驻运行。',
-      '桌面端提供首页健康总览、安全提醒、安全洞察时间线、智能安全画像与设置 / 服务诊断五个主入口：风险按低、中、高、严重四级呈现，可下钻到风险证据、进程归因与关联调查；智能安全模块则接入本地大模型，生成本机个人画像。',
-      '项目同时在工程治理上下了功夫：存储容量预算、WAL 配额、证据对账、按引用保留策略与历史遗留数据清理，确保长时间运行下数据库不会无序膨胀。',
+      '桌面端提供首页健康总览、安全提醒、安全洞察时间线、智能安全画像与设置 / 服务诊断五个主入口：风险按低、中、高、严重四级呈现，可下钻到风险证据、进程归因与关联调查；智能安全模块则接入本地大模型，生成本机个人画像。此外还有防护策略开关（危险操作二次确认、局部刷新等）、系统托盘常驻与 Critical / High 告警通知。',
+      '项目同时在工程治理上下了功夫：存储容量预算、WAL 配额、证据对账、按引用保留策略与历史遗留数据清理，并修复回填哈希、对账事务等证据完整性问题，确保长时间运行下数据库不会无序膨胀。',
     ],
     category: 'desktop',
     year: '2026',
@@ -83,7 +70,8 @@ export const projects: Project[] = [
       'Rust Workspace 拆分 18 个 crate：采集、检测、关联、响应、存储、LLM 各司其职',
       '规则检测覆盖网络连接、DNS 与进程行为，支持风险分级、证据引用与关联时间线',
       'Tauri 2 + React 18 + Ant Design 5 + ECharts 桌面端，浅 / 深色主题跟随 Windows 系统',
-      '内置容量治理与数据保留：存储预算、WAL 配额、证据对账与按引用保留策略',
+      '防护策略读写与运行时门控，策略变更写入审计；系统托盘三态与告警 Toast 定位',
+      '内置容量治理与证据完整性：存储预算、WAL 配额、按引用保留、对账事务与回填修复',
       '接入本地大模型的 AI 安全洞察：个人画像、分析历史与模型服务可用性',
     ],
     stack: [
@@ -132,7 +120,7 @@ export const projects: Project[] = [
       '完整动物养殖与牧场经营：购买、分配畜舍、喂养、清洁、成长、生产与繁殖',
       '野外采集与资源生态：30 种资源、90 个品质变体、358 个确定性采集点',
       '完整钓鱼与淡水生态：9 状态状态机、14 个鱼点、22 种鱼、5 竿 3 线 3 钩 5 饵',
-      'WorldNav 统一碰撞与全图 A* 导航，4 位 NPC 在 31 个真实目的地间自主漫游',
+      'WorldNav 统一碰撞（859 项静态障碍）与全图 A* 导航，4 位 NPC 在 31 个真实目的地间自主漫游',
       '游戏内大地图、统一暖色乡村 UI 设计系统、玩家档案与 v6 存档兼容',
     ],
     stack: [
@@ -151,31 +139,33 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: 'localstudy',
-    name: 'LocalStudy',
+    slug: 'studia',
+    name: 'Studia',
     en: 'Local AI Learning Desktop',
     tagline: '数据全部留在本机的 AI 学习桌面应用',
     summary:
-      '把本地大模型、RAG 知识库与学习计划、错题本、间隔复习装进一个 Windows 桌面端。混合检索（向量 + BM25 → RRF）→ 重排 → 流式生成，全程离线可用。',
+      '把本地大模型、RAG 知识库与学习计划、错题本、间隔复习装进一个 Windows 桌面端。混合检索（向量 + BM25 → RRF）→ 重排 → 流式生成，全程离线可用，并支持应用内自动更新。',
     overview: [
-      'LocalStudy 是一款本地 AI 学习桌面应用（Windows）：Tauri 2 桌面端 + 本地 Rust 后端。它把知识库问答、学习计划 / 打卡 / 错题 / 复习、AI 答疑与学习诊断整合在一个应用里，数据全部留在本机。',
-      '知识库问答链路为：文档分块 → 1024 维向量嵌入（sqlite-vec 向量 KNN）+ jieba 分词 BM25 → RRF(k=60) 融合 → 重排 → 流式生成，支持上标引用、原文定位、KaTeX 公式、图片提问与多轮追问；可摄入 md、txt、pdf、docx、pptx、xlsx 及常见图片，后台任务支持进度、取消与失败重试。',
-      '模型层不使用 Ollama，而是通过 OpenAI 兼容接口直连本地 llama.cpp（聊天 9931、嵌入 9932、重排 9933 三个端口）。应用启动时按需拉起模型服务，关闭窗口时最小化到系统托盘。',
-      '学习平台包含学习计划、任务清单、每日打卡 / 补卡、番茄钟专注计时、错题本（CSV 导入导出）、SM-2 间隔重复复习、薄弱点分析、学习数据总览与消息中心；此外还有本地账号（Argon2id）、数据备份与在线恢复、全局搜索与单实例锁。',
+      'Studia 是一款本地 AI 学习桌面应用（Windows）：Tauri 2 桌面端 + 本地 Rust 后端（Axum）。它把知识库问答、学习计划 / 打卡 / 错题 / 复习、AI 答疑与学习诊断整合在一个应用里，数据全部留在本机。',
+      '知识库问答链路为：文档分块（Markdown 按标题、纯文本按段落，单块不超过 400 字）→ 1024 维向量嵌入（sqlite-vec 向量 KNN）+ jieba 分词 BM25 → RRF(k=60) 融合 → 重排 → 流式生成，支持上标引用、原文定位、KaTeX 公式、图片提问与多轮追问；可摄入 md、txt、pdf、docx、pptx、xlsx 及常见图片，后台任务支持进度、取消与失败重试。',
+      '模型层不使用 Ollama，而是通过 OpenAI 兼容接口直连本地 llama.cpp（聊天 9931、嵌入 9932、重排 9933 三个端口），模型地址与密钥在设置页保存后热生效，也可切换为任意 OpenAI 兼容 API。应用启动时按需拉起模型服务，关闭窗口时最小化到系统托盘。',
+      '学习平台包含学习计划、任务清单、每日打卡 / 补卡、番茄钟专注计时、错题本（CSV 导入导出）、SM-2 间隔重复复习、薄弱点分析、学习数据总览与消息中心；此外还有本地账号（Argon2id）、多账号会话分区隔离、数据备份与在线恢复、全局搜索与单实例锁，并提供 NSIS 安装包与基于 GitHub Releases 的应用内自动更新。',
     ],
     category: 'desktop',
     year: '2026',
-    status: 'v0.1.0 · 持续迭代',
+    status: 'v1.0.0 · 持续迭代',
     accent: '#6d28d9',
     accent2: '#0e7490',
     cover: 'mesh',
-    monogram: 'LS',
+    monogram: 'ST',
     featured: true,
+    github: 'https://github.com/Anoryn/Studia',
     highlights: [
-      '混合检索 RAG：向量 + BM25 → RRF 融合 → 重排 → 流式生成，带引用与原文定位',
+      '混合检索 RAG：向量 + BM25 → RRF(k=60) 融合 → 重排 → 流式生成，带引用与原文定位',
       '多格式摄入：Markdown / 文本 / PDF / Office 文档 / 图片，后台任务可取消、失败重试',
       '学习闭环：计划、任务、打卡、番茄钟、错题本、SM-2 间隔复习、薄弱点与诊断报告',
-      '本地账号（Argon2id）、数据备份与在线恢复、全局搜索、系统托盘与单实例锁',
+      '多账号会话本地分区隔离、对话会话服务端同步与全文搜索、数据备份与在线恢复',
+      '应用内自动更新：GitHub Releases 分发、签名校验、安装后自动重启，另提供 NSIS 安装包',
       'Tauri 2 · Rust（Axum 0.8）· React 19 · Mantine 9 · SQLite WAL + sqlite-vec · llama.cpp',
     ],
     stack: [
@@ -192,111 +182,25 @@ export const projects: Project[] = [
       'llama.cpp',
     ],
     facts: [
-      { label: '形态', value: 'Windows 桌面应用（Tauri 2）' },
+      { label: '形态', value: 'Windows 桌面应用（Tauri 2 · NSIS 安装包）' },
       { label: '前端', value: 'React 19 + Mantine 9 + Vite 8' },
       { label: '后端', value: 'Rust · Axum 0.8 · rusqlite · sqlite-vec · jieba-rs' },
       { label: '模型', value: 'llama.cpp（OpenAI 兼容 · 聊天 / 嵌入 / 重排三端口）' },
+      { label: '更新', value: 'GitHub Releases 应用内自动更新' },
     ],
   },
   {
-    slug: 'growth-os',
-    name: 'Growth OS',
-    en: 'Personal Growth Evaluation System',
-    tagline: '回答“过去 30 天，你到底成长了什么？”',
-    summary:
-      '以身份、能力、成长证据、成长评分与成长报告为核心的个人成长评估系统。后端 NestJS + Prisma + MySQL + Redis，前端 Vue 3 + Naive UI。',
-    overview: [
-      'Growth OS 是一个“个人成长评估系统”，围绕五个核心概念展开：身份 Identity、能力 Capability、成长证据 Evidence、成长评分 Growth Score 与成长报告 Growth Report。它不是任务系统、笔记系统或知识库，核心目标是稳定回答：用户过去 30 天到底成长了什么？',
-      '后端采用 NestJS + TypeScript + Prisma ORM + MySQL + Redis，按 Auth、Identity、Capability、Evidence、Growth 五个模块组织：JWT 登录与刷新令牌、身份与能力树、成长证据记录、成长重算、仪表盘聚合以及成长报告生成。',
-      '前端 growth-os-web 使用 Vue 3 + TypeScript + Vite 8 + Naive UI + Tailwind CSS 4 + Pinia，接口类型通过 openapi-ts-request 从 OpenAPI 文档自动生成，保持前后端契约一致。',
-    ],
-    category: 'learning',
-    year: '2026',
-    status: 'V2.5 探索中',
-    accent: '#047857',
-    accent2: '#0369a1',
-    cover: 'bars',
-    monogram: 'GO',
-    highlights: [
-      '五维模型：身份 → 能力 → 成长证据 → 成长评分 → 成长报告',
-      'GrowthModule 提供成长重算、仪表盘聚合与周期成长报告',
-      'JWT 双令牌认证（访问令牌 + 刷新令牌）',
-      '前端接口层由 OpenAPI 自动生成，前后端类型保持一致',
-    ],
-    stack: [
-      'NestJS',
-      'TypeScript',
-      'Prisma',
-      'MySQL',
-      'Redis',
-      'Docker',
-      'Vue 3',
-      'Naive UI',
-      'Tailwind CSS 4',
-      'Pinia',
-      'Vite 8',
-    ],
-    facts: [
-      { label: '后端', value: 'NestJS + Prisma + MySQL + Redis' },
-      { label: '前端', value: 'Vue 3 + Naive UI + Tailwind CSS 4' },
-      { label: '部署', value: 'Docker Compose' },
-      { label: '结构', value: 'growth-os-server + growth-os-web' },
-    ],
-  },
-  {
-    slug: 'learning-platform',
-    name: '学习复盘平台',
-    en: 'Learning Platform',
-    tagline: '把“学过什么”变成看得见的复盘闭环',
-    summary:
-      '面向个人学习与成长场景的复盘中台：计划创建、学习打卡、进度看板、AI 诊断、复盘记录、薄弱点处理与消息提醒。',
-    overview: [
-      '学习复盘平台（learning-platform）面向个人学习 / 成长场景，覆盖计划创建、学习打卡、进度看板、AI 诊断、复盘记录、薄弱点处理、消息提醒和偏好设置。',
-      '技术栈为 Vue 3 + TypeScript + Vite + Pinia + Vue Router，UI 采用 Element Plus，图表使用 ECharts + vue-echarts。样式基于全局 CSS 变量与 scoped CSS 构建。',
-      '请求层基于 fetch 做统一封装，接口调用由 openapi-ts-request 从 OpenAPI 文档自动生成，后端数据到前端模型的转换集中放在 domain 层完成。',
-    ],
-    category: 'learning',
-    year: '2026',
-    status: '持续迭代',
-    accent: '#1d4ed8',
-    accent2: '#6d28d9',
-    cover: 'checklist',
-    monogram: 'LP',
-    highlights: [
-      '学习计划 → 打卡 → 看板 → AI 诊断 → 复盘 → 薄弱点的完整链路',
-      'Element Plus + ECharts 数据可视化看板',
-      'OpenAPI 自动生成接口层，领域模型在 domain 层统一转换',
-      '登录态页面统一挂载在 MainLayout 下，公开页直出',
-    ],
-    stack: [
-      'Vue 3',
-      'TypeScript',
-      'Vite',
-      'Pinia',
-      'Vue Router',
-      'Element Plus',
-      'ECharts',
-      'openapi-ts-request',
-    ],
-    facts: [
-      { label: '类型', value: '学习复盘 Web 应用' },
-      { label: 'UI', value: 'Element Plus + ECharts' },
-      { label: '状态', value: 'Pinia（user / study）' },
-      { label: '接口', value: 'OpenAPI 自动生成' },
-    ],
-  },
-  {
-    slug: 'exam-kb',
-    name: '考研知识库',
+    slug: 'compendium',
+    name: 'Compendium · 考研知识库',
     en: 'Kaoyan Knowledge Base',
     tagline: '把考研复习资料装进口袋的离线微信小程序',
     summary:
-      '387 条本地知识条目，覆盖数学二、818 数据结构与英语作文。无后端、无云服务，自建 LaTeX 渲染器，支持搜索、收藏、笔记与学习报告。',
+      '49 个本地 JSON、387 条知识条目，覆盖数学二、818 数据结构与英语作文。无后端、无云服务，自建 LaTeX 渲染器，支持搜索、收藏、笔记、学习计划与学习报告。',
     overview: [
-      '考研知识库是一款微信小程序，把考研复习资料装进口袋：数学二公式与做题模板、818 数据结构、英语作文素材，全部内置在本地，无需联网即可查阅。',
-      '内容共 49 个本地 JSON 文件、387 条知识条目：高等数学 194、线性代数 60、数据结构 102、前置知识 31，含 52 条例题与 44 个代码块。数据结构按山西农业大学 818 大纲分层建设，数学按 80–90 分目标划定 P0–P3 优先级。',
-      '功能包括知识分类浏览、公式详情（自建 LaTeX 子集渲染器）、全文搜索、四类收藏（知识点 / 词库 / 句型 / 作文）、浏览历史、自动保存笔记、学习报告、按累计使用时长划分的 10 级等级体系，以及浅色 / 深色主题。',
-      '技术栈为 uni-app + Vue 3 + TypeScript + Pinia + Vite。构建脚本自动完成数据 JSON 校验、英语板块统计生成、主包知识摘要生成、编译与产物同步，并带数据校验脚本与类型检查。',
+      'Compendium（考研知识库）是一款微信小程序，把考研复习资料装进口袋：数学二公式与做题模板、818 数据结构、英语作文素材，全部内置在本地，无需联网即可查阅。',
+      '内容共 49 个本地 JSON 文件、387 条知识条目：高等数学 194（知识卡 154 + 做题模板 40）、线性代数 60（知识卡 48 + 做题模板 12）、数据结构 102（七章概念卡 + 36 节考点精讲 + 6 个大题模块）、前置知识 31，含 52 条例题与 44 个代码块。数据结构按山西农业大学 818 大纲分层建设，数学按 80–90 分目标划定 P0–P3 优先级。',
+      '功能包括知识分类浏览、公式详情（自建 LaTeX 子集渲染器）、全文搜索、四类收藏（知识点 / 词库 / 句型 / 作文）、浏览历史、自动保存笔记、学习计划、学习报告、按累计使用时长划分的 10 级等级体系，以及英语主题词库、万能句型、大小作文模板与浅色 / 深色主题。',
+      '工程上采用 uni-app 3 + Vue 3 + TypeScript + Pinia + Vite：主包只放首页 / 笔记 / 计划 / 报告 / 收藏，知识库、搜索、作文、词库与句型拆到内容分包 pkg-content，主包不携带全量数据；构建脚本自动完成数据校验、英语统计生成、知识摘要生成、编译与产物同步。',
     ],
     category: 'miniapp',
     year: '2026',
@@ -304,129 +208,24 @@ export const projects: Project[] = [
     accent: '#be185d',
     accent2: '#c2410c',
     cover: 'formula',
-    monogram: 'KB',
+    monogram: 'CP',
     featured: true,
+    github: 'https://github.com/Anoryn/compendium',
     highlights: [
       '387 条知识条目 / 49 个 JSON 文件全量本地打包，零后端、零云服务',
       '自建 LaTeX 子集渲染器，公式与数学符号清晰呈现',
-      '全文搜索、四类收藏、笔记自动保存、浏览历史与学习报告',
-      '按累计使用时长升级的 10 级体系，浅色 / 深色双主题',
-      '数据校验 + 索引生成的自动化构建流水线',
+      '全文搜索、四类收藏、笔记自动保存、学习计划、浏览历史与学习报告',
+      '英语主题词库、万能句型、大小作文模板，作文素材一站备齐',
+      '主包 + pkg-content 内容分包：主包只放首页 / 笔记 / 计划 / 报告 / 收藏',
+      '数据校验 + 统计与摘要生成的自动化构建流水线',
     ],
     stack: ['uni-app', 'Vue 3', 'TypeScript', 'Pinia', 'Vite', '微信小程序'],
     facts: [
       { label: '平台', value: '微信小程序' },
       { label: '内容', value: '49 个 JSON · 387 条知识条目' },
       { label: '科目', value: '数学二 / 818 数据结构 / 英语作文' },
+      { label: '架构', value: '主包 + pkg-content 内容分包' },
       { label: '数据', value: '全本地，无后端' },
-    ],
-  },
-  {
-    slug: 'seqora',
-    name: '循序行 Seqora',
-    en: 'Seqora',
-    tagline: '目标分数驱动的学习规划助手',
-    summary:
-      '不是待办，也不是日程表，而是一套学习策略系统：目标 → 学习策略 → 每日计划 → 学习记录 → 周期分析 → 动态调整。',
-    overview: [
-      '循序行（Seqora）是一款目标分数驱动的学习规划助手。它不是 Todo、日程管理或课程管理，而是学习策略系统，核心流程是：目标 → 学习策略 → 每日计划 → 学习记录 → 周期分析 → 动态调整。',
-      '首页只回答一个问题：“今天应该学习什么”，而不是“今天有哪些待办”。目标在备考期间通常只配置一次，每日记录全部采用结构化数据，产品原则是帮助用户用最少时间获得目标分数。',
-      '项目基于 uni-app（Vue 3 + TypeScript）构建，可发布到微信小程序、H5 等多端。页面覆盖引导、目标设置、策略草稿、每日计划、学习记录、进度更新、日历、统计、周复盘与学习详情，后端使用 uniCloud。',
-    ],
-    category: 'miniapp',
-    year: '2026',
-    status: '原型迭代',
-    accent: '#0f766e',
-    accent2: '#4338ca',
-    cover: 'compass',
-    monogram: 'SQ',
-    highlights: [
-      '产品主流程：目标 → 策略 → 计划 → 记录 → 分析 → 调整',
-      '首页定位“今天应该学习什么”，弱化待办清单',
-      '结构化每日记录 + 周复盘 + 进度统计 + 日历视图',
-      'uni-app 多端发布，uniCloud 云开发',
-    ],
-    stack: ['uni-app', 'Vue 3', 'TypeScript', 'Vite', 'uniCloud'],
-    facts: [
-      { label: '形态', value: 'uni-app 多端应用（小程序 / H5）' },
-      { label: '后端', value: 'uniCloud' },
-      { label: '页面', value: '引导 / 目标 / 策略 / 计划 / 记录 / 复盘 / 统计等 13 个页面' },
-      { label: '定位', value: '目标分数驱动的学习策略系统' },
-    ],
-  },
-  {
-    slug: 'koayan-app',
-    name: '考研学习助手',
-    en: 'Koayan App',
-    tagline: '考研学习助手 · 微信小程序全栈项目',
-    summary:
-      'pnpm Monorepo 组织的小程序 + 服务端：小程序端覆盖知识库、练习、学习计划、统计与搜索；服务端基于 NestJS 10 + Prisma 5 + MySQL + Redis + JWT。',
-    overview: [
-      '考研学习助手（koayan-app）是一个微信小程序全栈项目，使用 pnpm workspace 拆分为 miniapp（小程序端）、server（服务端）与 shared（共享类型）三个包。',
-      '小程序端包含首页、知识库（含计算机知识中心）、练习、学习计划、统计、搜索、科目选择、登录与个人中心等页面，并内置知识点数据与状态管理模块。',
-      '服务端基于 NestJS 10 + Prisma 5 + MySQL + Redis：全局 JwtAuthGuard 鉴权（含 Redis 令牌黑名单）、ValidationPipe 参数校验、Swagger / OpenAPI 文档、统一响应拦截器，返回 { code, message, data, timestamp } 结构。',
-    ],
-    category: 'miniapp',
-    year: '2026',
-    status: '开发中',
-    accent: '#0369a1',
-    accent2: '#047857',
-    cover: 'stack',
-    monogram: 'KY',
-    highlights: [
-      'pnpm Monorepo：miniapp / server / shared 三包协作',
-      '小程序端覆盖知识库、练习、计划、统计、搜索全流程',
-      'NestJS 10 + Prisma 5 + MySQL + Redis + JWT + Swagger',
-      '统一响应结构与全局鉴权守卫，接口文档自动生成',
-    ],
-    stack: [
-      '微信小程序',
-      'NestJS 10',
-      'Prisma 5',
-      'MySQL',
-      'Redis',
-      'JWT',
-      'TypeScript',
-      'pnpm workspace',
-    ],
-    facts: [
-      { label: '结构', value: 'pnpm Monorepo（miniapp / server / shared）' },
-      { label: '服务端', value: 'NestJS 10 + Prisma 5 + Swagger' },
-      { label: '数据', value: 'MySQL + Redis' },
-      { label: '鉴权', value: 'JWT + Redis 黑名单' },
-    ],
-  },
-  {
-    slug: 'study-os',
-    name: 'Study OS',
-    en: 'Learning Operating System',
-    tagline: '长期维护的学习操作系统',
-    summary:
-      '不是待办软件，也不是课程表，而是围绕 Goal → Plan → Task → Session → Statistics 构建数据闭环的学习操作系统。',
-    overview: [
-      'Study OS 是一款长期维护的学习操作系统（Learning Operating System）。它不是传统的待办软件，也不是简单的课程表，而是围绕 Goal → Plan → Task → Session → Statistics 构建完整的数据闭环。',
-      '项目采用 Feature First 架构：pages 只负责页面状态、生命周期与 UI，业务逻辑沉入 features、services、hooks 与 store；云函数按领域拆分为 login、user、plan、task、session、statistics，数据存储基于微信云开发 CloudBase。',
-      '配套文档覆盖架构基线、领域模型、CloudBase 数据库设计、云函数边界、页面地图、全局状态边界与数据流规范，为后续长期迭代定下边界。',
-    ],
-    category: 'learning',
-    year: '2026',
-    status: '架构基线完成',
-    accent: '#be123c',
-    accent2: '#b45309',
-    cover: 'loop',
-    monogram: 'SO',
-    highlights: [
-      '数据闭环：Goal → Plan → Task → Session → Statistics',
-      'Feature First 分层架构，页面与业务逻辑解耦',
-      '微信云开发 CloudBase + 按领域划分的云函数',
-      '完整的架构 / 领域 / 页面 / 状态设计文档',
-    ],
-    stack: ['React 18', 'TypeScript', 'Zustand', '微信云开发 CloudBase', '云函数'],
-    facts: [
-      { label: '架构', value: 'Feature First' },
-      { label: '数据层', value: '微信云开发 CloudBase' },
-      { label: '云函数', value: 'login / user / plan / task / session / statistics' },
-      { label: '核心闭环', value: 'Goal → Plan → Task → Session → Statistics' },
     ],
   },
   {
@@ -438,8 +237,8 @@ export const projects: Project[] = [
       '一组 Windows 一键脚本 + Python 客户端：本地聊天、RAG 知识库（bge-m3 嵌入 + bge-reranker 重排 + Open WebUI）与 ComfyUI 生图 / 生视频，按 12GB 显存约束编排。',
     overview: [
       '本地 AI 服务套件是一组面向 Windows 的启动脚本与工具集，把本机零散的模型服务编排成“双击即用”的本地 AI 工作站，并按 12GB 显存这一硬约束安排使用方式。',
-      '三个一键入口：本地聊天（llama.cpp 兼容 OpenAI 接口，端口 9931）、知识库（bge-m3 嵌入 9932 + bge-reranker-v2-m3 重排 9933 + Open WebUI 8080，开启混合检索与外部重排）、生图视频（ComfyUI 8188，自动等待端口就绪后打开浏览器）。',
-      'comfy_client.py 是纯标准库实现的 ComfyUI 客户端，命令行即可文生图（Z-Image Turbo）、文生视频 / 图生视频（Wan 2.2 TI2V-5B），也可作为 Python 模块导入；另有 stop-rag.bat 一键停止 RAG 服务。',
+      '三个一键入口：本地聊天（基于 llama.cpp 的 LlamaApp，OpenAI 兼容接口，端口 9931）、知识库（bge-m3 嵌入 9932 + bge-reranker-v2-m3 重排 9933 + Open WebUI 8080，开启混合检索与外部重排）、生图视频（ComfyUI 8188，自动等待端口就绪后打开浏览器）。',
+      'comfy_client.py 是纯标准库实现的 ComfyUI 客户端，命令行即可文生图（Z-Image Turbo）、文生视频 / 图生视频（Wan 2.2 TI2V-5B），也可作为 Python 模块导入；另有 start-all.bat 与 stop-rag.bat 一键启停 RAG 服务。',
     ],
     category: 'ai',
     year: '2026',
@@ -467,42 +266,9 @@ export const projects: Project[] = [
     ],
     facts: [
       { label: '形态', value: 'Windows 一键脚本 + Python 客户端' },
-      { label: '聊天服务', value: 'llama.cpp · 127.0.0.1:9931' },
+      { label: '聊天服务', value: 'LlamaApp（llama.cpp）· 127.0.0.1:9931' },
       { label: '知识库', value: '嵌入 9932 · 重排 9933 · Open WebUI 8080' },
       { label: '生图 / 视频', value: 'ComfyUI 8188 · Z-Image Turbo / Wan 2.2 TI2V-5B' },
-    ],
-  },
-  {
-    slug: 'tools',
-    name: '实用工具集',
-    en: 'Handy Tools',
-    tagline: '解决具体小问题的自用小工具集合',
-    summary:
-      'ATK 无线鼠标电量与系统监控托盘工具（Python + PyInstaller 打包）、山西农业大学 818 数据结构考研复习资料 HTML 与 PDF 生成脚本等。',
-    overview: [
-      '这里收纳了一些解决具体问题的自用小工具，每一个都来自真实的使用场景。',
-      'ATKMonitor（atk_monitor.py）是一个 Windows 系统托盘常驻工具：实时显示 ATK 无线鼠标电量、下载速度与内存占用；托盘图标动态绘制内存环形进度；支持一键清理内存（EmptyWorkingSet）与 --debug-hid 报文调试，已用 PyInstaller 打包为单文件 ATKMonitor.exe。',
-      '考研复习资料方面，整理了山西农业大学 818 数据结构考研复习资料（HTML），并配合 Puppeteer 脚本生成 PDF 版本；目录内还有 ATK 调试增强脚本与依赖清单。',
-    ],
-    category: 'tools',
-    year: '2026',
-    status: '持续收集',
-    accent: '#475569',
-    accent2: '#0e7490',
-    cover: 'blocks',
-    monogram: 'TL',
-    highlights: [
-      'ATKMonitor：系统托盘常驻，实时显示鼠标电量 / 网速 / 内存',
-      '托盘图标动态环形进度 + 一键清理内存',
-      'PyInstaller 单文件打包，开箱即用',
-      '818 数据结构复习资料 HTML → PDF 生成流水线',
-    ],
-    stack: ['Python', 'hidapi', 'psutil', 'pystray', 'Pillow', 'PyInstaller', 'Puppeteer', 'Node.js'],
-    facts: [
-      { label: '语言', value: 'Python / Node.js' },
-      { label: '产物', value: 'ATKMonitor.exe · 818 数据结构复习资料' },
-      { label: '打包', value: 'PyInstaller 单文件' },
-      { label: '来源', value: '日常自用小工具合集' },
     ],
   },
 ];
