@@ -23,6 +23,17 @@ const num = String(index + 1).padStart(2, '0');
 const total = String(projects.length).padStart(2, '0');
 const title = `${project.name} — Anoryn Labs`;
 const description = project.summary;
+const facts = project.version
+  ? [{ label: '当前版本', value: project.version }, ...project.facts]
+  : project.facts;
+const versionSourceLabel: Record<string, string> = {
+  release: 'GitHub Release',
+  tag: 'GitHub Tag',
+  manifest: 'GitHub 仓库版本清单',
+  readme: 'GitHub 仓库 README',
+  fallback: '上一次同步结果',
+};
+const versionTitle = `版本号同步自 ${versionSourceLabel[project.versionSource ?? 'fallback'] ?? 'GitHub'}`;
 ---
 
 <BaseLayout title={title} description={description}>
@@ -50,6 +61,22 @@ const description = project.summary;
         </div>
         <div class="detail__badges">
           <span class="chip">{project.year}</span>
+          {
+            project.version &&
+              (project.versionUrl ? (
+                <a
+                  class="chip chip--version chip--link"
+                  href={project.versionUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={`${versionTitle}，点击在 GitHub 查看`}
+                >
+                  {project.version}
+                </a>
+              ) : (
+                <span class="chip chip--version" title={versionTitle}>{project.version}</span>
+              ))
+          }
           <span class="chip">{project.status}</span>
           {project.featured && <span class="chip chip--star">★ FEATURED</span>}
         </div>
@@ -92,7 +119,7 @@ const description = project.summary;
             <p class="sidecard__title mono">QUICK FACTS</p>
             <dl class="facts">
               {
-                project.facts.map((f) => (
+                facts.map((f) => (
                   <div>
                     <dt>{f.label}</dt>
                     <dd>{f.value}</dd>
@@ -270,6 +297,26 @@ const description = project.summary;
     color: #3f6212;
     border-color: rgba(101, 163, 13, 0.42);
     background: rgba(201, 247, 90, 0.3);
+  }
+
+  .chip--version {
+    color: var(--accent);
+    border-color: color-mix(in srgb, var(--accent) 34%, transparent);
+    background: color-mix(in srgb, var(--accent) 7%, #ffffff);
+    font-weight: 600;
+  }
+
+  .chip--link {
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease,
+      transform 0.3s var(--ease);
+  }
+
+  .chip--link:hover {
+    border-color: color-mix(in srgb, var(--accent) 58%, transparent);
+    background: color-mix(in srgb, var(--accent) 13%, #ffffff);
+    transform: translateY(-1px);
   }
 
   /* ---------- banner ---------- */

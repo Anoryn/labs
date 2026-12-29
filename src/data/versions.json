@@ -1,0 +1,63 @@
+{
+  "aegirn": {
+    "version": "v0.9.10",
+    "source": "release",
+    "ref": "v0.9.10",
+    "repo": "Anoryn/AEGIRN",
+    "url": "https://github.com/Anoryn/AEGIRN/releases/tag/v0.9.10",
+    "syncedAt": "2026-12-29"
+  },
+  "dawdle-town": {
+    "version": "v0.13.0-E",
+    "source": "readme",
+    "ref": "README",
+    "repo": "Anoryn/dawdle-town",
+    "syncedAt": "2026-12-29"
+  },
+  "studia": {
+    "version": "v1.0.16",
+    "source": "release",
+    "ref": "v1.0.16",
+    "repo": "Anoryn/Studia",
+    "url": "https://github.com/Anoryn/Studia/releases/tag/v1.0.16",
+    "syncedAt": "2026-12-29"
+  },
+  "compendium": {
+    "version": "v1.0.0",
+    "source": "manifest",
+    "ref": "package.json",
+    "repo": "Anoryn/compendium",
+    "url": "https://github.com/Anoryn/compendium/blob/main/package.json",
+    "syncedAt": "2026-12-29"
+  },
+  "pulseboard": {
+    "version": "v1.0.1",
+    "source": "release",
+    "ref": "v1.0.1",
+    "repo": "Anoryn/Pulseboard",
+    "url": "https://github.com/Anoryn/Pulseboard/releases/tag/v1.0.1",
+    "syncedAt": "2026-12-29"
+  },
+  "lumamesh": {
+    "version": "v0.1.0",
+    "source": "manifest",
+    "ref": "frontend/package.json",
+    "repo": "Anoryn/LumaMesh",
+    "syncedAt": "2026-12-29"
+  },
+  "nuitra": {
+    "version": "v0.1.0",
+    "source": "manifest",
+    "ref": "apps/web/package.json",
+    "repo": "Anoryn/Nuitra",
+    "syncedAt": "2026-12-29"
+  },
+  "tessera": {
+    "version": "v1.0.0",
+    "source": "release",
+    "ref": "v1.0.0",
+    "repo": "Anoryn/tessera-latex",
+    "url": "https://github.com/Anoryn/tessera-latex/releases/tag/v1.0.0",
+    "syncedAt": "2026-12-29"
+  }
+}

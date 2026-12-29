@@ -1,3 +1,5 @@
+import versionsData from './versions.json';
+
 export type CategoryId = 'desktop' | 'game' | 'miniapp' | 'web' | 'library';
 
 export interface Category {
@@ -29,8 +31,24 @@ export interface ProjectFact {
   value: string;
 }
 
+export type VersionSource = 'release' | 'tag' | 'manifest' | 'readme' | 'fallback';
+
+export interface ProjectVersion {
+  version: string;
+  source: VersionSource;
+  ref: string;
+  repo: string;
+  url?: string;
+  syncedAt: string;
+}
+
+type VersionsFile = Record<string, ProjectVersion>;
+const versions = versionsData as VersionsFile;
+
 export interface Project {
   slug: string;
+  /** GitHub 仓库（owner/name），版本号从这里同步，不一定是公开仓库 */
+  repo: string;
   name: string;
   en: string;
   tagline: string;
@@ -40,7 +58,12 @@ export interface Project {
   overview: string[];
   category: CategoryId;
   year: string;
+  /** 项目状态，不包含版本号（版本号由 GitHub 同步） */
   status: string;
+  /** 由 scripts/sync-versions.mjs 从 GitHub 同步得到，不手写 */
+  version?: string;
+  versionUrl?: string;
+  versionSource?: VersionSource;
   accent: string;
   accent2: string;
   cover: CoverPattern;
@@ -53,9 +76,12 @@ export interface Project {
   github?: string;
 }
 
-export const projects: Project[] = [
+type ProjectSeed = Omit<Project, 'version' | 'versionUrl' | 'versionSource'>;
+
+const projectSeeds: ProjectSeed[] = [
   {
     slug: 'aegirn',
+    repo: 'Anoryn/AEGIRN',
     name: 'AEGIRN 安全中枢',
     en: 'AEGIRN Security',
     tagline: '既能盯住异常、也能出手处置的 Windows 安全中枢',
@@ -68,7 +94,7 @@ export const projects: Project[] = [
     ],
     category: 'desktop',
     year: '2026',
-    status: 'v0.9.10 · 活跃开发',
+    status: '活跃开发',
     accent: '#0e7490',
     accent2: '#4f46e5',
     cover: 'radar',
@@ -102,12 +128,12 @@ export const projects: Project[] = [
       { label: '后端', value: 'Rust · 17 个 crate（Axum · Tokio · SQLx）' },
       { label: '前端', value: 'React 18 + Ant Design 5 + ECharts' },
       { label: '数据', value: '本地 SQLite（WAL）' },
-      { label: '当前版本', value: 'v0.9.10' },
     ],
     github: 'https://github.com/Anoryn/AEGIRN',
   },
   {
     slug: 'dawdle-town',
+    repo: 'Anoryn/dawdle-town',
     name: 'Dawdle Town · 慢慢小镇',
     en: 'Dawdle Town',
     tagline: '慢节奏的第一人称小镇经营游戏',
@@ -120,7 +146,7 @@ export const projects: Project[] = [
     ],
     category: 'game',
     year: '2026',
-    status: 'v0.13.0-E · 开发中',
+    status: '开发中',
     accent: '#b45309',
     accent2: '#047857',
     cover: 'islands',
@@ -146,12 +172,12 @@ export const projects: Project[] = [
       { label: '类型', value: '单机 · 第一人称 · 小镇经营 / 模拟' },
       { label: '平台', value: 'Windows' },
       { label: '引擎', value: 'Godot 4.8（GDScript · Forward+）' },
-      { label: '当前版本', value: 'v0.13.0-E（开发中）' },
       { label: '存档', value: 'v6 · 多档案 + 自动滚动备份' },
     ],
   },
   {
     slug: 'studia',
+    repo: 'Anoryn/Studia',
     name: 'Studia',
     en: 'Local-First AI Learning Desktop',
     tagline: '资料不出本机的 AI 知识库与论文写作助手',
@@ -164,7 +190,7 @@ export const projects: Project[] = [
     ],
     category: 'desktop',
     year: '2026',
-    status: 'v1.0.16 · 持续迭代',
+    status: '持续迭代',
     accent: '#6d28d9',
     accent2: '#0e7490',
     cover: 'mesh',
@@ -197,11 +223,11 @@ export const projects: Project[] = [
       { label: '前端', value: 'React 19 + Mantine 9 + Vite 8' },
       { label: '后端', value: 'Rust · Axum 0.8 · rusqlite · sqlite-vec · jieba-rs' },
       { label: '模型', value: 'llama.cpp（本地）或 OpenAI 兼容接口' },
-      { label: '当前版本', value: 'v1.0.16' },
     ],
   },
   {
     slug: 'compendium',
+    repo: 'Anoryn/compendium',
     name: 'Compendium · 考研知识库',
     en: 'Kaoyan Knowledge Base',
     tagline: '离线可用的考研复习微信小程序',
@@ -240,6 +266,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'pulseboard',
+    repo: 'Anoryn/Pulseboard',
     name: 'Pulseboard',
     en: 'Local Project Board',
     tagline: '把本地代码项目的健康状况收进一块看板',
@@ -252,7 +279,7 @@ export const projects: Project[] = [
     ],
     category: 'desktop',
     year: '2026',
-    status: 'v1.0.1 · 可用',
+    status: '可用',
     accent: '#dc2626',
     accent2: '#2563eb',
     cover: 'pulse',
@@ -270,7 +297,6 @@ export const projects: Project[] = [
     stack: ['Tauri 2', 'Rust', 'React 19', 'TypeScript', 'Vite 6', 'SQLite', 'llama.cpp', 'pnpm'],
     facts: [
       { label: '形态', value: 'Windows 桌面应用（Tauri 2）' },
-      { label: '当前版本', value: 'v1.0.1（pulseboard.exe）' },
       { label: '扫描', value: '只读 · 无需账号 · 本地缓存' },
       { label: 'AI 洞察', value: '按需调用本机 llama.cpp（127.0.0.1）' },
       { label: '分发', value: 'GitHub Releases 下载 EXE' },
@@ -278,6 +304,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'lumamesh',
+    repo: 'Anoryn/LumaMesh',
     name: 'LumaMesh · 近光',
     en: 'LumaMesh',
     tagline: '不用云端的局域网聊天主机与客户端',
@@ -290,7 +317,7 @@ export const projects: Project[] = [
     ],
     category: 'desktop',
     year: '2026',
-    status: 'M0–M2 闭环 · 早期开发',
+    status: '早期开发',
     accent: '#ca8a04',
     accent2: '#6366f1',
     cover: 'beacon',
@@ -315,6 +342,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'nuitra',
+    repo: 'Anoryn/Nuitra',
     name: 'Nuitra · 技术博客',
     en: 'Nuitra Editorial Blog',
     tagline: '给夜晚留一盏灯的编辑型技术博客',
@@ -327,7 +355,7 @@ export const projects: Project[] = [
     ],
     category: 'web',
     year: '2026',
-    status: 'v0.1 · 可用',
+    status: '可用',
     accent: '#4338ca',
     accent2: '#db2777',
     cover: 'folio',
@@ -352,6 +380,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'tessera',
+    repo: 'Anoryn/tessera-latex',
     name: 'Tessera · 小程序公式组件',
     en: 'tessera-latex',
     tagline: '不依赖 WebView 的微信小程序 LaTeX 渲染组件',
@@ -364,7 +393,7 @@ export const projects: Project[] = [
     ],
     category: 'library',
     year: '2026',
-    status: 'v1.0.0 · 可用',
+    status: '可用',
     accent: '#0d9488',
     accent2: '#f59e0b',
     cover: 'tiles',
@@ -389,6 +418,16 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+export const projects: Project[] = projectSeeds.map((seed) => {
+  const synced = versions[seed.slug];
+  return {
+    ...seed,
+    version: synced?.version,
+    versionUrl: synced?.url,
+    versionSource: synced?.source,
+  };
+});
 
 export const featuredProjects = projects.filter((p) => p.featured);
 

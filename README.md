@@ -4,7 +4,8 @@ Anoryn 的个人项目展示站 —— 收录当下仍在维护的 8 个项目�
 
 - 线上地址：<https://anoryn.github.io/labs/>
 - 技术栈：Astro 7（静态输出）+ 原生 CSS / TypeScript，零客户端框架，淡色主题
-- 部署：GitHub Actions → GitHub Pages（推送到 `main` 自动构建发布）
+- 部署：GitHub Actions → GitHub Pages（推送到 `main` 或每天定时自动构建发布）
+- 版本号：由 `scripts/sync-versions.mjs` 从各项目的 GitHub 仓库同步，页面不手写版本号
 
 ## 项目清单
 
@@ -23,18 +24,34 @@ Anoryn 的个人项目展示站 —— 收录当下仍在维护的 8 个项目�
 
 ```bash
 npm install
-npm run dev       # http://localhost:4321/labs/
-npm run build     # 输出到 dist/
-npm run preview   # 预览构建产物
+npm run sync:versions   # 手动从 GitHub 同步各项目版本号（npm run build 前也会自动执行）
+npm run dev             # http://localhost:4321/labs/
+npm run build           # 输出到 dist/
+npm run preview         # 预览构建产物
 ```
 
 > 需要 Node.js ≥ 22.23.4（本地使用 Node 26 LTS，CI 使用 Node 26）。站点配置了 `base: '/labs'` 以匹配 GitHub Pages 项目站点路径。
 
+## 版本号同步
+
+项目页上的版本号不写在 `projects.ts` 里，而是由 `scripts/sync-versions.mjs` 在构建前从 GitHub 读取，结果写入 `src/data/versions.json`。取值优先级：
+
+1. GitHub 最新 Release（正式版）
+2. 最新的版本号 Tag
+3. 仓库默认分支的版本清单（`package.json` / `Cargo.toml`）
+4. 仓库 README 中的版本声明（如 Dawdle Town 的「当前版本：v0.13.0-E」）
+5. 上一次同步成功的缓存 / 内置兜底值
+
+本地运行时会自动使用 `gh auth token` 读取私有仓库；CI 中默认使用 `GITHUB_TOKEN` 同步公开仓库，私有仓库沿用已提交的 `versions.json`。如需让 CI 也同步私有仓库，可在仓库 Secrets 中添加 `VERSIONS_TOKEN`（对各项目仓库有只读权限的 PAT）。工作流每天北京时间 04:23 定时重建，发布新 Release 后最迟次日自动反映到站点，也可以在 Actions 里手动触发。
+
 ## 目录结构
 
 ```text
+scripts/
+  sync-versions.mjs         # 从 GitHub 同步各项目版本号 → src/data/versions.json
 src/
-  data/projects.ts          # 全部项目资料（名称、简介、亮点、技术栈）
+  data/projects.ts          # 全部项目资料（名称、简介、亮点、技术栈、状态）
+  data/versions.json        # 自动生成的版本号快照（勿手改）
   layouts/BaseLayout.astro  # 页面骨架、SEO、字体与全局脚本
   components/
     SiteHeader.astro        # 顶栏
@@ -52,9 +69,10 @@ public/favicon.svg
 
 ## 如何新增或修改项目
 
-1. 打开 `src/data/projects.ts`，在 `projects` 数组中新增 / 编辑一项（`cover` 可选 `radar`、`islands`、`mesh`、`formula`、`pulse`、`beacon`、`folio`、`tiles`）。`overview` 写 2–3 句短句即可，技术栈填在 `stack` 里，会显示在详情页的概览下方。
-2. 若新增了分类，在 `categories` 中补充并在 `CategoryId` 中加入对应 id。
-3. `npm run dev` 本地确认后提交推送，GitHub Actions 会自动发布。
+1. 打开 `src/data/projects.ts`，在 `projectSeeds` 数组中新增 / 编辑一项：`repo` 填 GitHub 仓库的 `owner/name`，`status` 只写状态（如「持续迭代」「可用」），不要写版本号（`cover` 可选 `radar`、`islands`、`mesh`、`formula`、`pulse`、`beacon`、`folio`、`tiles`）。`overview` 写 2–3 句短句即可，技术栈填在 `stack` 里，会显示在详情页的概览下方。
+2. 在 `scripts/sync-versions.mjs` 的 `SOURCES` 中为新项目补一条来源配置（仓库、版本清单路径或 README 匹配规则）。
+3. 若新增了分类，在 `categories` 中补充并在 `CategoryId` 中加入对应 id。
+4. 运行 `npm run sync:versions` 确认版本号读取正常，`npm run dev` 本地确认后提交推送，GitHub Actions 会自动发布。
 
 ## 许可
 

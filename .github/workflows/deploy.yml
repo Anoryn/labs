@@ -3,6 +3,9 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # 每天北京时间 04:23 自动同步各项目的 GitHub 版本号并重新构建
+  schedule:
+    - cron: '23 20 * * *'
   workflow_dispatch:
 
 permissions:
@@ -32,6 +35,10 @@ jobs:
 
       - name: Build with Astro
         run: npm run build
+        env:
+          # 可选：在仓库 Secrets 中配置 VERSIONS_TOKEN（对项目仓库有只读权限的 PAT），
+          # 以便 CI 也能同步私有仓库的版本号；未配置时私有仓库沿用 src/data/versions.json 上次同步结果。
+          GITHUB_TOKEN: ${{ secrets.VERSIONS_TOKEN || secrets.GITHUB_TOKEN }}
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
